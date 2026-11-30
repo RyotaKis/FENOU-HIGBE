@@ -9,3 +9,8 @@ export function getWhatsAppLink(message?: string, number = WHATSAPP_NUMBER) {
   const base = `https://wa.me/${number}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
+
+export const EXPOSANT_MESSAGE =
+  "Bonjour, je souhaite réserver un stand au prochain Fenou Higbé.";
+export const PARTENAIRE_MESSAGE =
+  "Bonjour, je souhaite devenir partenaire du Fenou Higbé.";

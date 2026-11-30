@@ -1,7 +1,13 @@
 import Image from "next/image";
 import { Fragment } from "react";
 import { getAllEditions, isEditionOver } from "@/lib/editions";
-import { getKeyStats } from "@/lib/content";
+import { getWhatsAppLink, EXPOSANT_MESSAGE } from "@/lib/whatsapp";
+import { HeroNextEdition } from "@/components/home/HeroNextEdition";
+import { getEditionPhotos, getKeyStats } from "@/lib/content";
+import { HIGHLIGHT_PHOTOS } from "@/lib/highlights";
+import { HowToExhibit, DEFAULT_EXHIBIT_STEPS } from "@/components/home/HowToExhibit";
+import { PastEditions, type PastEditionTab } from "@/components/home/PastEditions";
+import { PartnersCall } from "@/components/home/PartnersCall";
 
 /** Page mise en cache par Vercel et régénérée au plus toutes les 5 minutes. */
 export const revalidate = 300;
@@ -71,12 +77,13 @@ const DEFAULT_IMPACT_ITEMS = [
 ];
 
 export default async function AccueilPage() {
-  const [editions, stats, content, layout, partners] = await Promise.all([
+  const [editions, stats, content, layout, partners, photos] = await Promise.all([
     getAllEditions(),
     getKeyStats(),
     getPageContent("home"),
     getHomeLayout(),
     getPartners(),
+    getEditionPhotos(),
   ]);
 
   // Le programme présenté est celui du Grand Fenou Higbé : une fois passé,
@@ -85,6 +92,39 @@ export default async function AccueilPage() {
     /grand fenou higb/i.test(edition.description ?? ""),
   );
   const programmeOver = grandFenou ? isEditionOver(grandFenou) : false;
+  const nextEdition = editions.find((edition) => !isEditionOver(edition)) ?? null;
+
+  // « Ce qu'on a vécu » : un onglet par édition passée qui a des photos
+  // (la plus récente d'abord) ; à défaut, les photos phares du Tour 2026.
+  const pastTabs: PastEditionTab[] = editions
+    .filter((edition) => isEditionOver(edition))
+    .map((edition) => ({
+      id: edition.id,
+      label: edition.ville.split(" — ")[0],
+      sublabel: new Date(`${edition.date_debut}T12:00:00+01:00`).toLocaleDateString("fr-FR", {
+        month: "short",
+        year: "numeric",
+        timeZone: "Africa/Porto-Novo",
+      }),
+      href: `/galerie/${edition.id}`,
+      photos: photos.filter((photo) => photo.edition_id === edition.id),
+    }))
+    .filter((tab) => tab.photos.length > 0)
+    .reverse();
+  if (pastTabs.length === 0) {
+    pastTabs.push({
+      id: "highlights",
+      label: "Tour 2026",
+      sublabel: "temps forts",
+      href: "/galerie",
+      photos: HIGHLIGHT_PHOTOS,
+    });
+  }
+
+  const comment = content.comment_exposer;
+  const passees = content.editions_passees;
+  const partenairesContent = content.partenaires;
+  const exhibitSteps = pickList(content, "exposer_steps", DEFAULT_EXHIBIT_STEPS);
 
   const displayedStats = stats.length > 0 ? stats : FALLBACK_STATS;
 
@@ -373,7 +413,59 @@ export default async function AccueilPage() {
           )}
         />
         <TourTeaser editions={editions} />
+      </ChapterSection>
+    ),
+
+    comment_exposer: (
+      <ChapterSection tone="dark">
+        <SectionHeading
+          eyebrow={pick(comment, "eyebrow", "Exposer au Fenou Higbé")}
+          title={pick(comment, "title", "De ton idée à ton stand, en 4 étapes")}
+          intro={pick(
+            comment,
+            "intro",
+            "Artisan, créatrice, startup, restauratrice : réserver ton espace se fait directement avec l'équipe, sans paperasse.",
+          )}
+          tone="dark"
+        />
+        <HowToExhibit steps={exhibitSteps} />
+      </ChapterSection>
+    ),
+
+    editions_passees: (
+      <ChapterSection tone="dark">
+        <SectionHeading
+          eyebrow={pick(passees, "eyebrow", "Les éditions passées")}
+          title={pick(passees, "title", "Ce qu'on a vécu ensemble")}
+          intro={pick(
+            passees,
+            "intro",
+            "Des villes, des stands, des rencontres : revivez chaque étape du Tour en images.",
+          )}
+          tone="dark"
+        />
+        <PastEditions tabs={pastTabs} />
+      </ChapterSection>
+    ),
+
+    partenaires: (
+      <ChapterSection tone="light" className="text-center">
+        <SectionHeading
+          eyebrow={pick(partenairesContent, "eyebrow", "Ils nous accompagnent")}
+          title={pick(
+            partenairesContent,
+            "title",
+            partners.length > 0 ? "Nos partenaires" : "Devenez partenaire du mouvement",
+          )}
+          intro={pick(
+            partenairesContent,
+            "intro",
+            "Entreprises, institutions, médias : soutenez la jeunesse entrepreneuriale et gagnez en visibilité auprès d'une communauté de plus de 500 000 abonnés.",
+          )}
+          align="center"
+        />
         <PartnersStrip partners={partners} />
+        <PartnersCall />
       </ChapterSection>
     ),
 
@@ -407,28 +499,34 @@ export default async function AccueilPage() {
   return (
     <>
       {/* Hero — toujours en tête, structurellement à part (pleine hauteur, pas un ChapterSection) */}
-      <section className="relative flex min-h-dvh flex-col items-start justify-end overflow-hidden px-6 pb-20 pt-32 text-white sm:px-10">
+      <section className="relative flex min-h-dvh flex-col items-start justify-end overflow-hidden px-6 pb-16 pt-28 text-white sm:px-10 sm:pb-20">
         <HeroMedia overrideImage={hero?.image} />
         <HeroIntro>
           <div className="max-w-2xl">
             <HeroIntroItem>
-              <h1 className="mx-auto w-full max-w-[500px] lg:mx-0">
+              <h1 className="w-full max-w-[280px] sm:max-w-[420px]">
                 <Image
                   src={heroLogo}
                   alt="Fenou Higbé — le marché des jeunes entrepreneurs béninois"
                   priority
-                  sizes="(min-width: 640px) 500px, 90vw"
+                  sizes="(min-width: 640px) 420px, 280px"
                   className="h-auto w-full"
                 />
               </h1>
             </HeroIntroItem>
 
+            {nextEdition && (
+              <HeroIntroItem>
+                <HeroNextEdition edition={nextEdition} />
+              </HeroIntroItem>
+            )}
+
             <HeroIntroItem className="mt-8 flex flex-wrap gap-4">
-              <CtaLink href="/tour-2026" variant="primary">
-                Voir le Tour 2026
+              <CtaLink href={getWhatsAppLink(EXPOSANT_MESSAGE)} variant="primary">
+                Réserver mon stand
               </CtaLink>
-              <CtaLink href="/contact#formulaire" variant="ghost-dark">
-                Devenir exposant
+              <CtaLink href="/tour-2026" variant="ghost-dark">
+                Voir le Tour 2026
               </CtaLink>
             </HeroIntroItem>
           </div>

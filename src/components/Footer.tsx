@@ -18,7 +18,7 @@ export async function Footer() {
   const logo = await getSiteLogo();
 
   return (
-    <footer className="grain relative mt-auto overflow-hidden border-t border-white/10 bg-ink px-4 py-16 text-neutral-300">
+    <footer className="grain relative mt-auto overflow-hidden border-t border-white/10 bg-ink px-4 pb-24 pt-16 text-neutral-300 sm:pb-16">
       <Reveal className="relative mx-auto grid max-w-6xl gap-12 sm:grid-cols-3" y={16}>
         <div>
           <Image

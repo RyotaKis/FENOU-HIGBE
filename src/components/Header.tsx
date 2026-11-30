@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getNextEdition } from "@/lib/editions";
 import { getSiteLogo } from "@/lib/pageContent";
-import { Countdown } from "@/components/Countdown";
+import { CountdownBar } from "@/components/CountdownBar";
 import { MobileNav } from "@/components/MobileNav";
 
 const NAV_LINKS = [
@@ -19,14 +19,10 @@ export async function Header() {
   return (
     <header className="sticky top-0 z-50 w-full">
       {nextEdition && (
-        <div className="bg-ink px-4 py-2">
-          <div className="mx-auto flex max-w-6xl items-center justify-center">
-            <Countdown
-              targetIso={`${nextEdition.date_debut}T00:00:00+01:00`}
-              ville={nextEdition.ville}
-            />
-          </div>
-        </div>
+        <CountdownBar
+          targetIso={`${nextEdition.date_debut}T00:00:00+01:00`}
+          ville={nextEdition.ville}
+        />
       )}
       <div className="border-b border-black/5 bg-background/90 backdrop-blur-md">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">

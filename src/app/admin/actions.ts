@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isAdmin } from "@/lib/supabase/admin";
 import { deriveStatus } from "@/lib/editions";
 import type { FieldDef } from "@/lib/pageContentSchema";
-import { DEFAULT_CHAPTER_ORDER, type ChapterKey } from "@/lib/homeLayout";
+import { normalizeChapterOrder, type ChapterKey } from "@/lib/homeLayout";
 
 /** Chaque action vérifie sa propre session — le rendu conditionnel ne suffit pas (cf. Next.js data-security guide). */
 async function requireAdmin() {
@@ -279,7 +279,7 @@ async function getLayout(
 
   const raw = data?.contenu as Partial<HomeLayoutData> | null;
   return {
-    order: raw?.order?.length ? raw.order : [...DEFAULT_CHAPTER_ORDER],
+    order: normalizeChapterOrder(raw?.order),
     hidden: raw?.hidden ?? [],
   };
 }

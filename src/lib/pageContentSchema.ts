@@ -53,6 +53,15 @@ export const PAGE_CONTENT_SCHEMA: PageDef[] = [
       single("manifeste", "Manifeste (citation plein écran)", [
         { key: "quote", label: "Citation", type: "textarea" },
       ]),
+      single("comment_exposer", "Comment exposer (4 étapes)", [
+        { key: "eyebrow", label: "Sur-titre", type: "text" },
+        { key: "title", label: "Titre", type: "text" },
+        { key: "intro", label: "Intro", type: "textarea" },
+      ]),
+      list("exposer_steps", "Comment exposer — étapes", "Étape", [
+        { key: "title", label: "Titre", type: "text" },
+        { key: "text", label: "Texte", type: "textarea" },
+      ]),
       single("pourquoi_projet", "Pourquoi ce projet", [
         { key: "eyebrow", label: "Sur-titre", type: "text" },
         { key: "title", label: "Titre", type: "text" },
@@ -94,12 +103,22 @@ export const PAGE_CONTENT_SCHEMA: PageDef[] = [
         { key: "description", label: "Description", type: "textarea" },
         { key: "caption", label: "Légende (date / lieu)", type: "text" },
       ]),
+      single("editions_passees", "Ce qu'on a vécu (éditions passées)", [
+        { key: "eyebrow", label: "Sur-titre", type: "text" },
+        { key: "title", label: "Titre", type: "text" },
+        { key: "intro", label: "Intro", type: "textarea" },
+      ]),
       single("fondatrice", "Teaser fondatrice", [
         { key: "quote", label: "Citation", type: "textarea" },
         { key: "bio", label: "Texte court", type: "textarea" },
         { key: "image", label: "Portrait", type: "image" },
       ]),
       single("tour_teaser", "Teaser Tour 2026", [
+        { key: "eyebrow", label: "Sur-titre", type: "text" },
+        { key: "title", label: "Titre", type: "text" },
+        { key: "intro", label: "Intro", type: "textarea" },
+      ]),
+      single("partenaires", "Partenaires", [
         { key: "eyebrow", label: "Sur-titre", type: "text" },
         { key: "title", label: "Titre", type: "text" },
         { key: "intro", label: "Intro", type: "textarea" },

@@ -8,11 +8,8 @@ export function PartnersStrip({ partners }: { partners: Partner[] }) {
   if (partners.length === 0) return null;
 
   return (
-    <div className="mt-20 border-t border-neutral-900/10 pt-10">
-      <p className="text-center text-xs font-semibold uppercase tracking-caps text-neutral-500">
-        Ils nous accompagnent
-      </p>
-      <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-8">
+    <div className="mt-12">
+      <ul className=" flex flex-wrap items-center justify-center gap-x-10 gap-y-8">
         {partners.map((partner) => {
           const logo = (
             // <img> volontaire : l'URL du logo est saisie librement dans

@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { createPublicClient } from "@/lib/supabase/public";
-import { DEFAULT_CHAPTER_ORDER, type ChapterKey } from "@/lib/homeLayout";
+import { normalizeChapterOrder, type ChapterKey } from "@/lib/homeLayout";
 
 export type SectionContent = Record<string, string>;
 export type ListItem = Record<string, string>;
@@ -82,6 +82,6 @@ export async function getHomeLayout(): Promise<HomeLayout> {
   const raw = content["_layout"] as unknown as
     | { order?: ChapterKey[]; hidden?: ChapterKey[] }
     | undefined;
-  const order = raw?.order?.length ? raw.order : DEFAULT_CHAPTER_ORDER;
+  const order = normalizeChapterOrder(raw?.order);
   return { order, hidden: raw?.hidden ?? [] };
 }

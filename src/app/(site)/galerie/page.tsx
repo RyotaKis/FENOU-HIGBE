@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { BentoGrid } from "@/components/gallery/BentoGrid";
-import type { EditionPhoto } from "@/lib/types";
+import { HIGHLIGHT_PHOTOS } from "@/lib/highlights";
 import { Reveal } from "@/components/motion/Reveal";
 import { TiltCard } from "@/components/motion/TiltCard";
 
@@ -20,25 +20,7 @@ export const metadata: Metadata = {
 /** Page mise en cache par Vercel et régénérée au plus toutes les 5 minutes. */
 export const revalidate = 300;
 
-// Photos affichées tant qu'aucune photo n'a été ajoutée depuis l'admin
-// (Galerie photo). Elles disparaissent dès la première édition illustrée.
-const HIGHLIGHT_PHOTOS: EditionPhoto[] = [
-  ["neon-fenou.jpg", "L'enseigne lumineuse du Fenou Higbé, le soir"],
-  ["marche-fenou.jpg", "Foule de visiteurs au marché Fenou Higbé"],
-  ["caravane.jpg", "La Caravane des Entrepreneurs dans les rues de Cotonou"],
-  ["startup-challenge.jpg", "Pitch sur scène au Fenou Startup Challenge"],
-  ["food-challenge.jpg", "Concurrents de l'African Food Challenge"],
-  ["marche-stands-jour.jpg", "Allées de stands en journée"],
-  ["prestation-artiste.jpg", "Artiste en concert sur le grand podium"],
-  ["fenou-xwe-photo.jpg", "Ambiance de la soirée de clôture Fenou Xwé"],
-  ["hero.jpg", "Le public rassemblé devant la statue de l'Amazone"],
-].map(([file, alt], index) => ({
-  id: `highlight-${index}`,
-  edition_id: "highlights",
-  url: `/images/${file}`,
-  alt,
-  ordre: index,
-}));
+
 
 export default async function GaleriePage() {
   const [editions, photos, content] = await Promise.all([
