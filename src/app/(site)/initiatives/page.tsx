@@ -9,6 +9,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { getPageContent, pick, pickList } from "@/lib/pageContent";
 import { SOCIALS_BY_VENTURE } from "@/lib/socialLinks";
+import { DEFAULT_VENTURES, type Venture } from "@/lib/ventures";
 
 export const metadata: Metadata = {
   title: "Initiatives & Filiales",
@@ -17,85 +18,6 @@ export const metadata: Metadata = {
 
 /** Page mise en cache par Vercel et régénérée au plus toutes les 5 minutes. */
 export const revalidate = 300;
-
-type Venture = Record<string, string> & {
-  name: string;
-  year: string;
-  description: string;
-  category: "marque" | "concours" | "autre";
-  image?: string;
-  darkImage?: string;
-  applyHref?: string;
-};
-
-const DEFAULT_VENTURES: Venture[] = [
-  {
-    name: "Fenou Foods & Packaging",
-    year: "2016",
-    category: "marque",
-    description:
-      "La première startup de Sonita Tossou : réinventer la consommation de l'igname avec le couscous d'igname à cuisson express, « Wassa Wassa Tchigan ». Aujourd'hui, un acteur majeur de l'agroalimentaire béninois — produits locaux naturels et emballages biodégradables au service de l'environnement et des agriculteurs.",
-    image: "/images/initiatives/initiative-foods-packaging.jpg",
-  },
-  {
-    name: "Fenou Moments",
-    year: "",
-    category: "marque",
-    description:
-      "La marque médias du Fenou Higbé : captation photo et vidéo des temps forts de chaque édition, partagée avec toute la communauté.",
-    image: "/images/initiatives/initiative-fenou-moments.png",
-  },
-  {
-    name: "Le Gala des Fenouloves",
-    year: "édition 3",
-    category: "marque",
-    description:
-      "La grande soirée de gala qui célèbre les couples et les belles histoires nées au sein de la communauté entrepreneuriale Fenou.",
-    image: "/images/initiatives/gala-fenouloves-v2.png",
-  },
-  {
-    name: "Fenou Startup Challenge",
-    year: "",
-    category: "concours",
-    description:
-      "Le concours qui repère et récompense les startups les plus prometteuses du marché Fenou Higbé.",
-    image: "/images/initiatives/initiative-startup-challenge.png",
-    darkImage: "true",
-    applyHref: "/contact",
-  },
-  {
-    name: "African Food Challenge",
-    year: "",
-    category: "concours",
-    description:
-      "Le concours culinaire qui met à l'honneur la gastronomie africaine et ses jeunes chefs.",
-    image: "/images/initiatives/initiative-africa-food-challenge.jpg",
-    applyHref: "https://forms.gle/MrbUT4UezGFQQhQS7",
-  },
-  {
-    name: "Fenou Xwé",
-    year: "",
-    category: "concours",
-    description:
-      "La grande fête de clôture du marché Fenou — concerts, animations et ambiance festive pour clore chaque édition en beauté.",
-    image: "/images/initiatives/initiative-fenou-xwe.png",
-    darkImage: "true",
-  },
-  {
-    name: "agripack.store",
-    year: "2019",
-    category: "autre",
-    description:
-      "Une plateforme e-commerce dédiée aux produits locaux, présentée au salon VivaTech à Paris.",
-  },
-  {
-    name: "Afripreneur",
-    year: "",
-    category: "autre",
-    description:
-      "Un programme d'accompagnement et de mise en réseau qui outille les jeunes entrepreneurs africains — formation, mentorat et visibilité au service de leurs projets.",
-  },
-];
 
 const AUTRE_ICONS: Record<string, IconType> = {
   "agripack.store": FaStore,
@@ -111,7 +33,7 @@ function VentureCard({ venture, delay }: { venture: Venture; delay: number }) {
         <div className="flex h-full flex-col bg-white shadow-warm-sm transition-shadow duration-300 hover:shadow-warm">
           <div
             className={`flex h-40 items-center justify-center p-6 ${
-              venture.darkImage === "true" ? "bg-ink" : "bg-brand-cream"
+              venture.darkImage === "true" ? "bg-pinkblack" : "bg-brand-cream"
             }`}
           >
             <Image

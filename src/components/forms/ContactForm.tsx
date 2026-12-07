@@ -28,7 +28,7 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <p className="rounded-xl bg-brand-green/10 p-6 font-medium text-brand-green">
+      <p className="rounded-xl bg-brand-yellow/15 p-6 font-medium text-neutral-900">
         Message envoyé, merci ! On te répond rapidement.
       </p>
     );

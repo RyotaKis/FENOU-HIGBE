@@ -36,37 +36,32 @@ function useTimeLeft(targetIso: string) {
   return timeLeft;
 }
 
-/** Bandeau fin au-dessus du menu (toutes les pages sauf l'accueil). */
-export function Countdown({ targetIso, ville }: { targetIso: string; ville: string }) {
+/**
+ * Compte à rebours compact affiché dans la barre de navigation
+ * (sur l'accueil, seulement une fois le hero dépassé).
+ */
+export function NavCountdown({ targetIso, ville }: { targetIso: string; ville: string }) {
   const timeLeft = useTimeLeft(targetIso);
-
-  // Rendu neutre côté serveur / avant hydratation pour éviter tout écart.
-  if (!timeLeft) {
-    return (
-      <p className="text-xs font-medium uppercase tracking-caps text-white/70">
-        Prochaine édition — {ville}
-      </p>
-    );
-  }
+  if (timeLeft?.fini) return null;
+  const pad = (value: number | undefined) =>
+    value === undefined ? "--" : String(value).padStart(2, "0");
 
   return (
-    <div className="flex items-center gap-6">
-      <span className="hidden text-xs font-medium uppercase tracking-caps text-white/60 sm:inline">
-        Prochaine édition — {ville}
+    <span
+      className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 text-white"
+      role="timer"
+      aria-label={`Compte à rebours avant la prochaine édition, ${ville}`}
+    >
+      <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-yellow" />
+      <span className="hidden text-[10px] font-semibold uppercase tracking-caps text-white/60 lg:inline">
+        {ville.split(" — ")[0]}
       </span>
-      <div className="flex items-center gap-4" aria-hidden="true">
-        {UNITS.map((unit) => (
-          <div key={unit.key} className="text-center">
-            <span className="tabular-nums font-display text-lg font-semibold text-brand-yellow">
-              {String(timeLeft[unit.key]).padStart(2, "0")}
-            </span>
-            <span className="ml-1 text-[10px] uppercase tracking-caps text-white/50">
-              {unit.short}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
+      <span className="tabular-nums whitespace-nowrap font-display text-xs font-bold sm:text-sm">
+        <span className="text-brand-yellow">{timeLeft ? timeLeft.jours : "--"}</span>
+        <span className="text-white/60">j </span>
+        {pad(timeLeft?.heures)}:{pad(timeLeft?.minutes)}:{pad(timeLeft?.secondes)}
+      </span>
+    </span>
   );
 }
 
@@ -80,7 +75,7 @@ export function HeroCountdown({ targetIso }: { targetIso: string }) {
 
   if (timeLeft?.fini) {
     return (
-      <p className="font-display text-3xl font-bold uppercase text-brand-yellow sm:text-4xl">
+      <p className="font-display text-2xl font-bold uppercase text-brand-yellow sm:text-4xl">
         C&apos;est maintenant — on vous attend !
       </p>
     );
@@ -91,15 +86,15 @@ export function HeroCountdown({ targetIso }: { targetIso: string }) {
       {UNITS.map((unit, index) => (
         <div key={unit.key} className="flex items-start gap-2 sm:gap-4">
           {index > 0 && (
-            <span aria-hidden="true" className="font-display text-3xl font-bold text-brand-orange sm:text-5xl">
+            <span aria-hidden="true" className="font-display text-2xl font-bold text-brand-yellow sm:text-4xl lg:text-5xl">
               :
             </span>
           )}
           <div className="text-center">
-            <span className="block min-w-[2ch] tabular-nums font-display text-4xl font-bold leading-none text-white sm:text-6xl">
+            <span className="block min-w-[2ch] tabular-nums font-display text-3xl font-bold leading-none text-white sm:text-5xl lg:text-6xl">
               {timeLeft ? String(timeLeft[unit.key]).padStart(2, "0") : "--"}
             </span>
-            <span className="mt-2 block text-[10px] font-semibold uppercase tracking-caps text-white/60 sm:text-xs">
+            <span className="mt-1.5 block text-[10px] font-semibold uppercase tracking-caps text-white/60 sm:text-xs">
               {unit.label}
             </span>
           </div>

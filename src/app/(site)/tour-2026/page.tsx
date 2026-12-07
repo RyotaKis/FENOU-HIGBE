@@ -29,15 +29,17 @@ function isFlagshipEdition(edition: Edition) {
 }
 
 export default async function Tour2026Page() {
-  const [editions, content] = await Promise.all([
+  const [allEditions, content] = await Promise.all([
     getAllEditions(),
     getPageContent("tour-2026"),
   ]);
   const hero = content.hero;
+  // Le calendrier 2027 a sa propre page (/a-venir).
+  const editions = allEditions.filter((edition) => edition.date_debut.startsWith("2026"));
 
   return (
     <PageBackdrop tone="yellow">
-    <div className="mx-auto max-w-4xl px-6 py-20 sm:px-10">
+    <div className="mx-auto max-w-4xl px-5 py-12 sm:px-10 sm:py-16">
       <SectionHeading
         as="h1"
         eyebrow={pick(hero, "eyebrow", "Fenou Higbé")}
@@ -50,19 +52,25 @@ export default async function Tour2026Page() {
       />
 
       <TimelineProgress>
-      <ol className="relative mt-16 space-y-10 pl-8">
+      <ol className="relative mt-10 space-y-6 pl-8">
         {editions.map((edition, index) => {
           const isFlagship = isFlagshipEdition(edition);
           return (
             <Reveal key={edition.id} delay={index * 0.05}>
               <li className="relative">
+                {/* Vert = édition passée ; jaune orangé = en cours ou à venir */}
                 <span
+                  aria-hidden="true"
                   className={`absolute left-[-2.15rem] top-1.5 h-3 w-3 rounded-full ${
-                    isFlagship ? "bg-brand-orange" : "bg-brand-green"
+                    edition.statut === "terminee"
+                      ? "bg-brand-green"
+                      : edition.statut === "en_cours"
+                        ? "animate-pulse bg-brand-yellow ring-4 ring-brand-yellow/30"
+                        : "bg-brand-yellow"
                   }`}
                 />
                 <article
-                  className={`border p-6 ${
+                  className={`rounded-2xl border p-5 sm:p-6 ${
                     isFlagship
                       ? "border-brand-orange/30 bg-brand-cream"
                       : "border-neutral-200"

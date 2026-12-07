@@ -23,7 +23,7 @@ export const CHAPTER_LABELS: Record<ChapterKey, string> = {
   impact: "Ce que ça change (citation + impact)",
   programme: "Programme du Grand Fenou Higbé",
   editions_passees: "Ce qu'on a vécu (éditions passées en photos)",
-  fondatrice: "Teaser fondatrice",
+  fondatrice: "Nos initiatives",
   tour_teaser: "Teaser Tour 2026",
   partenaires: "Partenaires",
   cta_finale: "CTA finale",

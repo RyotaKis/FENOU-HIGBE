@@ -1,7 +1,7 @@
 const GRADIENTS = [
-  "linear-gradient(135deg, var(--color-brand-green) 0%, var(--color-brand-green-deep) 100%)",
+  "linear-gradient(135deg, var(--color-ink) 0%, var(--color-brand-pink) 100%)",
   "linear-gradient(135deg, var(--color-brand-orange) 0%, var(--color-brand-yellow) 100%)",
-  "linear-gradient(135deg, var(--color-ink) 0%, var(--color-brand-green-deep) 100%)",
+  "linear-gradient(135deg, var(--color-brand-pink) 0%, var(--color-ink) 100%)",
   "linear-gradient(135deg, var(--color-brand-yellow) 0%, var(--color-brand-orange) 100%)",
 ];
 

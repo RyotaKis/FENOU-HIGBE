@@ -10,7 +10,7 @@ export default function SiteLayout({
   return (
     <>
       <Header />
-      <main id="contenu" className="flex-1">
+      <main id="contenu" className="flex-1 pt-[72px] md:pt-14">
         {children}
       </main>
       <Footer />

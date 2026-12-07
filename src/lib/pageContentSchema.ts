@@ -108,10 +108,10 @@ export const PAGE_CONTENT_SCHEMA: PageDef[] = [
         { key: "title", label: "Titre", type: "text" },
         { key: "intro", label: "Intro", type: "textarea" },
       ]),
-      single("fondatrice", "Teaser fondatrice", [
-        { key: "quote", label: "Citation", type: "textarea" },
-        { key: "bio", label: "Texte court", type: "textarea" },
-        { key: "image", label: "Portrait", type: "image" },
+      single("fondatrice", "Nos initiatives", [
+        { key: "eyebrow", label: "Sur-titre", type: "text" },
+        { key: "title", label: "Titre", type: "text" },
+        { key: "intro", label: "Intro", type: "textarea" },
       ]),
       single("tour_teaser", "Teaser Tour 2026", [
         { key: "eyebrow", label: "Sur-titre", type: "text" },

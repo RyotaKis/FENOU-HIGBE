@@ -9,6 +9,7 @@ import { FENOU_HIGBE_SOCIALS } from "@/lib/socialLinks";
 const NAV_LINKS = [
   { href: "/", label: "Accueil" },
   { href: "/tour-2026", label: "Tour 2026" },
+  { href: "/a-venir", label: "À venir" },
   { href: "/galerie", label: "Galerie" },
   { href: "/initiatives", label: "Initiatives" },
   { href: "/contact", label: "Contact" },
@@ -18,7 +19,7 @@ export async function Footer() {
   const logo = await getSiteLogo();
 
   return (
-    <footer className="grain relative mt-auto overflow-hidden border-t border-white/10 bg-ink px-4 pb-24 pt-16 text-neutral-300 sm:pb-16">
+    <footer className="grain relative mt-auto overflow-hidden border-t border-white/10 bg-pinkblack px-4 pb-24 pt-12 text-neutral-300 sm:pb-16">
       <Reveal className="relative mx-auto grid max-w-6xl gap-12 sm:grid-cols-3" y={16}>
         <div>
           <Image

@@ -5,7 +5,7 @@ import { getEditionPhotos } from "@/lib/content";
 import { getEdition } from "@/lib/editions";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PageBackdrop } from "@/components/PageBackdrop";
-import { BentoGrid } from "@/components/gallery/BentoGrid";
+import { MasonryGrid } from "@/components/gallery/MasonryGrid";
 
 /** Page mise en cache par Vercel et régénérée au plus toutes les 5 minutes. */
 export const revalidate = 300;
@@ -49,7 +49,7 @@ export default async function EditionGaleriePage({ params }: PageProps) {
           title={edition.ville}
           intro={edition.description ?? undefined}
         />
-        <BentoGrid photos={photos} />
+        <MasonryGrid photos={photos} />
       </div>
     </PageBackdrop>
   );

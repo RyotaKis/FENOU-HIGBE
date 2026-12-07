@@ -41,7 +41,7 @@ function formatNumber(n: number, parsed: ParsedStat): string {
   let s = String(Math.round(n));
   if (parsed.hasLeadingZero) s = s.padStart(parsed.padLength, "0");
   if (parsed.grouped) {
-    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
   }
   return s;
 }
@@ -109,11 +109,11 @@ export function StatCounter({
     <div className={className}>
       <p
         ref={ref}
-        className={`tabular-nums font-display text-4xl font-normal sm:text-5xl ${numberTone}`}
+        className={`tabular-nums whitespace-nowrap font-display text-[1.6rem] font-bold leading-none tracking-tight sm:text-4xl xl:text-5xl ${numberTone}`}
       >
         {parsed ? `${parsed.prefix}${renderedDigits}${parsed.suffix}` : value}
       </p>
-      <p className={`mt-2 text-xs font-semibold uppercase tracking-caps ${labelTone}`}>
+      <p className={`mt-3 text-[11px] font-semibold uppercase leading-snug tracking-caps ${labelTone}`}>
         {label}
       </p>
     </div>

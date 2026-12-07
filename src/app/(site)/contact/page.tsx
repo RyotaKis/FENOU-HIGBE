@@ -83,12 +83,12 @@ export default async function ContactPage() {
                 rel="noopener noreferrer"
                 className="flex h-full flex-col bg-white p-6 shadow-warm-sm transition-shadow duration-300 hover:shadow-warm"
               >
-                <div className="flex h-12 w-12 items-center justify-center bg-brand-green/10 text-xl text-brand-green">
+                <div className="flex h-12 w-12 items-center justify-center bg-brand-yellow/15 text-xl text-brand-orange">
                   <cta.icon />
                 </div>
                 <h3 className="mt-4 font-display text-lg font-semibold">{cta.title}</h3>
                 <p className="mt-2 flex-1 text-sm text-neutral-600">{cta.description}</p>
-                <span className="mt-4 inline-flex w-fit items-center gap-2 text-xs font-semibold uppercase tracking-caps text-brand-green">
+                <span className="mt-4 inline-flex w-fit items-center gap-2 text-xs font-semibold uppercase tracking-caps text-brand-orange">
                   Discuter sur WhatsApp →
                 </span>
               </a>

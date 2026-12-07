@@ -23,21 +23,26 @@ import { HeroIntro, HeroIntroItem } from "@/components/home/HeroIntro";
 import { PartnersStrip } from "@/components/home/PartnersStrip";
 import { getPartners } from "@/lib/content";
 import heroLogo from "../../../public/logo/fenou-higbe-white.png";
-import commentsImage from "../../../public/images/comm.png";
 import standsImage from "../../../public/images/marche-stands-jour.jpg";
 import marcheImage from "../../../public/images/marche-fenou.jpg";
 import { ProgramGrid, DEFAULT_ACTIVITIES } from "@/components/home/ProgramGrid";
 import { TourTeaser } from "@/components/home/TourTeaser";
-import { FounderTeaser } from "@/components/home/FounderTeaser";
+import { InitiativesTeaser } from "@/components/home/InitiativesTeaser";
+import { VisitorReviews } from "@/components/home/VisitorReviews";
+import { DEFAULT_VENTURES } from "@/lib/ventures";
 
+/**
+ * Chiffres clés par défaut. Ceux saisis dans l'admin passent en premier ;
+ * on complète avec ceux-ci (repérés par mot-clé) jusqu'à 8 chiffres.
+ */
 const FALLBACK_STATS = [
-  { id: "exposants", label: "jeunes exposants accompagnés", valeur: "+500" },
-  { id: "femmes", label: "d'exposants féminins", valeur: "+80%" },
-  { id: "visiteurs", label: "visiteurs cumulés", valeur: "+500 000" },
-  { id: "formes", label: "entrepreneurs formés", valeur: "+200" },
-  { id: "emplois", label: "emplois temporaires créés", valeur: "+5000" },
-  { id: "produits", label: "produits locaux promus", valeur: "+3000" },
-  { id: "villes", label: "villes parcourues", valeur: "+4" },
+  { id: "exposants", key: "exposant", label: "jeunes exposants accompagnés", valeur: "+500" },
+  { id: "femmes", key: "fémin", label: "d'exposants féminins", valeur: "+80%" },
+  { id: "visiteurs", key: "visiteur", label: "visiteurs cumulés", valeur: "+500 000" },
+  { id: "emplois", key: "emploi", label: "emplois temporaires créés", valeur: "+5 000" },
+  { id: "produits", key: "produit", label: "produits locaux promus", valeur: "+3 000" },
+  { id: "formes", key: "formé", label: "entrepreneurs formés", valeur: "+200" },
+  { id: "abonnes", key: "abonné", label: "abonnés sur nos réseaux", valeur: "+500 000" },
 ];
 
 const DEFAULT_CONCEPT_ITEMS = [
@@ -77,14 +82,16 @@ const DEFAULT_IMPACT_ITEMS = [
 ];
 
 export default async function AccueilPage() {
-  const [editions, stats, content, layout, partners, photos] = await Promise.all([
+  const [editions, stats, content, layout, partners, photos, initiativesContent] = await Promise.all([
     getAllEditions(),
     getKeyStats(),
     getPageContent("home"),
     getHomeLayout(),
     getPartners(),
     getEditionPhotos(),
+    getPageContent("initiatives"),
   ]);
+  const ventures = pickList(initiativesContent, "ventures", DEFAULT_VENTURES);
 
   // Le programme présenté est celui du Grand Fenou Higbé : une fois passé,
   // la section devient un « retour sur » au lieu d'annoncer un événement fini.
@@ -126,7 +133,16 @@ export default async function AccueilPage() {
   const partenairesContent = content.partenaires;
   const exhibitSteps = pickList(content, "exposer_steps", DEFAULT_EXHIBIT_STEPS);
 
-  const displayedStats = stats.length > 0 ? stats : FALLBACK_STATS;
+  const villes2026 = new Set(editions.map((edition) => edition.ville.split(" — ")[0].trim())).size;
+  const fallbackStats = [
+    ...FALLBACK_STATS,
+    { id: "villes", key: "ville", label: "villes sur le Tour 2026", valeur: String(villes2026) },
+  ];
+  const statLabels = stats.map((stat) => stat.label.toLowerCase()).join(" | ");
+  const displayedStats = [
+    ...stats,
+    ...fallbackStats.filter((stat) => !statLabels.includes(stat.key)),
+  ].slice(0, 8);
 
   const hero = content.hero;
   const manifeste = content.manifeste;
@@ -168,13 +184,13 @@ export default async function AccueilPage() {
           title="Un marché devenu un mouvement"
           align="center"
         />
-        <div className="mt-14 grid divide-y divide-neutral-900/10 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-          {displayedStats.slice(0, 4).map((stat) => (
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {displayedStats.map((stat) => (
             <StatCounter
               key={stat.id}
               value={stat.valeur}
               label={stat.label}
-              className="px-6 py-6 text-center first:pl-0"
+              className="rounded-2xl border border-black/5 bg-white/70 px-4 py-5 text-center sm:px-5 sm:py-7"
             />
           ))}
         </div>
@@ -183,8 +199,8 @@ export default async function AccueilPage() {
 
     pourquoi_projet: (
       <ChapterSection tone="light">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
-          <Reveal>
+        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
+          <Reveal className="order-last lg:order-first">
             {pourquoiProjet?.image ? (
               <Image
                 src={pourquoiProjet.image}
@@ -192,8 +208,7 @@ export default async function AccueilPage() {
                 width={640}
                 height={800}
                 sizes="(min-width: 1024px) 520px, 100vw"
-                className="h-auto w-full object-cover shadow-warm"
-                style={{ aspectRatio: "4/5" }}
+                className="aspect-4/3 h-auto w-full rounded-2xl object-cover shadow-warm lg:aspect-4/5"
               />
             ) : (
               <Image
@@ -201,8 +216,7 @@ export default async function AccueilPage() {
                 alt="Stands d'exposants au marché Fenou Higbé, en journée"
                 placeholder="blur"
                 sizes="(min-width: 1024px) 520px, 100vw"
-                className="h-auto w-full object-cover shadow-warm"
-                style={{ aspectRatio: "4/5" }}
+                className="aspect-4/3 h-auto w-full rounded-2xl object-cover shadow-warm lg:aspect-4/5"
               />
             )}
           </Reveal>
@@ -262,7 +276,7 @@ export default async function AccueilPage() {
 
     choix_fort: (
       <ChapterSection tone="light">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
           <div>
             <SectionHeading
               eyebrow={pick(choixFort, "eyebrow", "Un choix fort")}
@@ -295,8 +309,7 @@ export default async function AccueilPage() {
                 width={640}
                 height={800}
                 sizes="(min-width: 1024px) 520px, 100vw"
-                className="h-auto w-full object-cover shadow-warm"
-                style={{ aspectRatio: "4/5" }}
+                className="aspect-4/3 h-auto w-full rounded-2xl object-cover shadow-warm lg:aspect-4/5"
               />
             ) : (
               <Image
@@ -304,8 +317,7 @@ export default async function AccueilPage() {
                 alt="Visiteurs entre les stands du marché Fenou Higbé"
                 placeholder="blur"
                 sizes="(min-width: 1024px) 520px, 100vw"
-                className="h-auto w-full object-cover shadow-warm"
-                style={{ aspectRatio: "4/5" }}
+                className="aspect-4/3 h-auto w-full rounded-2xl object-cover shadow-warm lg:aspect-4/5"
               />
             )}
           </Reveal>
@@ -336,27 +348,15 @@ export default async function AccueilPage() {
               "Des centaines de jeunes trouvent leur premier client, ou leur premier investisseur.",
             )}
           />
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
-            <ul className="columns-1 gap-6 *:mb-6 *:break-inside-avoid sm:columns-2">
-              {impactItems.map((item, index) => (
-                <Reveal key={`${item.text}-${index}`} delay={index * 0.06}>
-                  <li className="flex gap-3 text-neutral-700">
-                    <span className="mt-1 text-brand-green">✓</span>
-                    <span>{item.text}</span>
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-            <Reveal delay={0.3} className="mx-auto w-full max-w-[280px] lg:mx-0">
-              <Image
-                src={commentsImage}
-                alt="Commentaires de visiteurs sur les réseaux sociaux, saluant l'organisation et l'ambiance du Fenou Higbé"
-                placeholder="blur"
-                sizes="280px"
-                className="h-auto w-full"
-              />
-            </Reveal>
-          </div>
+          <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+            {impactItems.map((item, index) => (
+              <li key={`${item.text}-${index}`} className="flex gap-3 text-neutral-700">
+                <span aria-hidden="true" className="mt-0.5 font-bold text-brand-orange">✓</span>
+                <span>{item.text}</span>
+              </li>
+            ))}
+          </ul>
+          <VisitorReviews />
         </ChapterSection>
       </>
     ),
@@ -393,10 +393,15 @@ export default async function AccueilPage() {
 
     fondatrice: (
       <ChapterSection tone="light">
-        <FounderTeaser
-          quote={fondatrice?.quote}
-          bio={fondatrice?.bio}
-          image={fondatrice?.image}
+        <InitiativesTeaser
+          ventures={ventures}
+          eyebrow={pick(fondatrice, "eyebrow", "L'écosystème Fenou")}
+          title={pick(fondatrice, "title", "Nos initiatives")}
+          intro={pick(
+            fondatrice,
+            "intro",
+            "Le Fenou Higbé fait partie d'un ensemble d'initiatives au service d'une Afrique qui entreprend.",
+          )}
         />
       </ChapterSection>
     ),
@@ -499,17 +504,20 @@ export default async function AccueilPage() {
   return (
     <>
       {/* Hero — toujours en tête, structurellement à part (pleine hauteur, pas un ChapterSection) */}
-      <section className="relative flex min-h-dvh flex-col items-start justify-end overflow-hidden px-6 pb-16 pt-28 text-white sm:px-10 sm:pb-20">
+      <section
+        id="hero"
+        className="relative -mt-[72px] flex min-h-svh flex-col items-start justify-end overflow-hidden px-5 pb-8 pt-24 text-white sm:px-10 sm:pb-12 md:-mt-14"
+      >
         <HeroMedia overrideImage={hero?.image} />
         <HeroIntro>
           <div className="max-w-2xl">
             <HeroIntroItem>
-              <h1 className="w-full max-w-[280px] sm:max-w-[420px]">
+              <h1 className="w-full max-w-[160px] sm:max-w-[300px] lg:max-w-[340px]">
                 <Image
                   src={heroLogo}
                   alt="Fenou Higbé — le marché des jeunes entrepreneurs béninois"
                   priority
-                  sizes="(min-width: 640px) 420px, 280px"
+                  sizes="(min-width: 1024px) 340px, (min-width: 640px) 300px, 190px"
                   className="h-auto w-full"
                 />
               </h1>
@@ -521,12 +529,12 @@ export default async function AccueilPage() {
               </HeroIntroItem>
             )}
 
-            <HeroIntroItem className="mt-8 flex flex-wrap gap-4">
+            <HeroIntroItem className="mt-5 flex flex-wrap gap-2 sm:mt-7 sm:gap-4">
               <CtaLink href={getWhatsAppLink(EXPOSANT_MESSAGE)} variant="primary">
                 Réserver mon stand
               </CtaLink>
               <CtaLink href="/tour-2026" variant="ghost-dark">
-                Voir le Tour 2026
+                Le Tour 2026
               </CtaLink>
             </HeroIntroItem>
           </div>

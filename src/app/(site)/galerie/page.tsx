@@ -7,7 +7,7 @@ import { getPageContent, pick } from "@/lib/pageContent";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
-import { BentoGrid } from "@/components/gallery/BentoGrid";
+import { MasonryGrid } from "@/components/gallery/MasonryGrid";
 import { HIGHLIGHT_PHOTOS } from "@/lib/highlights";
 import { Reveal } from "@/components/motion/Reveal";
 import { TiltCard } from "@/components/motion/TiltCard";
@@ -99,7 +99,7 @@ export default async function GaleriePage() {
             <h2 id="moments-forts" className="text-2xl font-bold">
               Moments forts 2026
             </h2>
-            <BentoGrid photos={HIGHLIGHT_PHOTOS} />
+            <MasonryGrid photos={HIGHLIGHT_PHOTOS} />
           </section>
         )}
       </div>

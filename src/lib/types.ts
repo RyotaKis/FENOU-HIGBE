@@ -17,6 +17,9 @@ export type EditionPhoto = {
   url: string;
   alt: string | null;
   ordre: number;
+  /** Dimensions connues (photos locales) : évitent les sauts de mise en page. */
+  width?: number;
+  height?: number;
 };
 
 export type Partner = {

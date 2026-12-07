@@ -9,7 +9,7 @@ type ChapterSectionProps = {
 
 const TONE_CLASSES: Record<NonNullable<ChapterSectionProps["tone"]>, string> = {
   light: "bg-background text-neutral-900",
-  dark: "bg-ink text-white",
+  dark: "bg-pinkblack text-white",
   cream: "bg-brand-cream text-neutral-900",
   gold: "bg-brand-yellow text-neutral-950",
 };
@@ -17,7 +17,7 @@ const TONE_CLASSES: Record<NonNullable<ChapterSectionProps["tone"]>, string> = {
 const TONE_GRADIENTS: Record<NonNullable<ChapterSectionProps["tone"]>, string> = {
   light:
     "radial-gradient(90rem 40rem at 15% -10%, color-mix(in oklab, var(--color-brand-yellow) 10%, transparent), transparent)",
-  dark: "radial-gradient(80rem 40rem at 85% 0%, color-mix(in oklab, var(--color-brand-yellow) 16%, transparent), transparent)",
+  dark: "none",
   cream:
     "radial-gradient(80rem 35rem at 90% 0%, color-mix(in oklab, var(--color-brand-yellow) 16%, transparent), transparent)",
   gold: "none",
@@ -32,7 +32,7 @@ export function ChapterSection({
   return (
     <section
       id={id}
-      className={`grain relative overflow-hidden px-6 py-24 sm:px-10 sm:py-32 ${TONE_CLASSES[tone]} ${className ?? ""}`}
+      className={`grain relative overflow-hidden px-5 py-14 sm:px-10 sm:py-20 ${TONE_CLASSES[tone]} ${className ?? ""}`}
     >
       <div
         aria-hidden="true"

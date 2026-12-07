@@ -32,15 +32,16 @@ export function HeroMedia({ mode = "image", videoSrc, overrideImage }: HeroMedia
           fill
           priority
           quality={70}
-          sizes="100vw"
+          sizes="(max-width: 640px) 170vw, 100vw"
           // Aperçu flou intégré au HTML : l'image s'affiche immédiatement en
           // basse définition puis se précise, au lieu d'un fond vide.
           placeholder={overrideImage ? "empty" : "blur"}
-          className="object-cover object-[center_25%]"
+          className="object-cover object-[50%_78%] max-sm:origin-[50%_95%] max-sm:scale-[1.7]"
         />
       )}
-      <div className="absolute inset-0 bg-linear-to-b from-black/55 via-black/35 to-black/85" />
-      <div className="absolute inset-0 bg-linear-to-r from-black/60 via-transparent to-transparent" />
+      {/* Voiles légers : la foule (bas de la photo) reste lisible */}
+      <div className="absolute inset-0 bg-linear-to-b from-black/60 via-black/25 to-black/70" />
+      <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/25 to-transparent" />
     </div>
   );
 }
