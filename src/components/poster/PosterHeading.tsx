@@ -20,7 +20,7 @@ export function PosterHeading({ eyebrow, title, intro, as: Heading = "h1" }: Pos
       )}
       <Heading
         className={`${markerFont.className} ink-write mt-4 leading-none text-brand-brown ${
-          title.length > 14 ? "text-4xl sm:text-6xl" : "text-6xl sm:text-8xl"
+          title.length > 10 ? "text-5xl sm:text-7xl" : "text-6xl sm:text-8xl"
         }`}
       >
         {title}

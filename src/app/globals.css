@@ -224,6 +224,81 @@ p {
   animation: spin-slow 120s linear infinite;
 }
 
+/* ─────────────────────────────────────────────────────────────────────────
+   Page Contact : formulaire « carte postale »
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Liseré « par avion » aux couleurs de la marque */
+.postcard-border {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-brand-yellow) 0 14px,
+    #fffaf0 14px 22px,
+    var(--color-brand-brown) 22px 36px,
+    #fffaf0 36px 44px
+  );
+}
+
+/* Lignes d'écriture sous le message */
+.postcard-lines {
+  line-height: 2.25rem;
+  background-image: linear-gradient(transparent calc(2.25rem - 1px), rgb(61 38 24 / 0.18) 1px);
+  background-size: 100% 2.25rem;
+  background-attachment: local;
+}
+
+/* Bords dentelés du timbre */
+.stamp {
+  padding: 7px;
+  background: radial-gradient(circle at center, transparent 3px, #fff 3.5px) -5px -5px / 10px 10px;
+  filter: drop-shadow(0 4px 10px rgb(61 38 24 / 0.18));
+}
+
+/* Cachet « ENVOYÉ » qui tombe sur la carte */
+@keyframes stamp-in {
+  0% {
+    transform: scale(2.4) rotate(-30deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.92) rotate(-10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-12deg);
+  }
+}
+
+.stamp-in {
+  animation: stamp-in 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+
+/* Carte qui flotte légèrement */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(var(--float-r, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(var(--float-r, 0deg));
+  }
+}
+
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* La carte s'immobilise pendant qu'on écrit */
+.float:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-in,
+  .float {
+    animation: none;
+  }
+}
+
 /* Silhouette des villes du pied de page (toutes les pages) */
 :root {
   --skyline-h: 110px;
