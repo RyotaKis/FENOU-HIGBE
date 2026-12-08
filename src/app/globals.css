@@ -138,3 +138,88 @@ p {
     }
   }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Page « À venir » (affiche Tour 2027)
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Surligneur qui se dessine derrière le nom de la ville */
+@keyframes marker-draw {
+  from {
+    transform: scaleX(0) skewX(-8deg);
+  }
+  to {
+    transform: scaleX(1) skewX(-8deg);
+  }
+}
+
+.poster-marker {
+  position: relative;
+  isolation: isolate;
+}
+
+.poster-marker::before {
+  content: "";
+  position: absolute;
+  inset: 0.05em -0.35em 0.05em -0.3em;
+  z-index: -1;
+  border-radius: 0.2em 0.5em 0.3em 0.4em;
+  background: linear-gradient(90deg, #fffdf4 0%, #fff6d0 70%, rgb(255 246 208 / 0.4) 100%);
+  transform-origin: left center;
+  animation: marker-draw 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--marker-delay, 0s);
+}
+
+/* Titre manuscrit : apparaît comme écrit au feutre */
+@keyframes ink-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.ink-write {
+  animation: ink-write 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+}
+
+/* Appel à l'action qui « tape » légèrement */
+@keyframes wiggle {
+  0%, 82%, 100% {
+    transform: rotate(-4deg) scale(1);
+  }
+  86% {
+    transform: rotate(-1deg) scale(1.06);
+  }
+  92% {
+    transform: rotate(-6deg) scale(1.03);
+  }
+}
+
+.wiggle {
+  animation: wiggle 3.2s ease-in-out 1.6s infinite;
+  transform: rotate(-4deg);
+}
+
+/* Silhouette des villes qui monte depuis le bas */
+@keyframes rise {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+
+.rise {
+  animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 120s linear infinite;
+}

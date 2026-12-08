@@ -30,7 +30,7 @@ export function isEditionRunning(edition: Edition, now = Date.now()) {
 }
 
 /**
- * Calendrier 2026 affiché tant que la table `editions` est vide dans
+ * Calendrier 2026-2027 affiché tant que la table `editions` est vide dans
  * Supabase. Dès qu'une édition est saisie dans l'admin (ou via
  * supabase/seed-editions-2026.sql), c'est la base qui fait foi.
  */
@@ -43,6 +43,14 @@ export const FALLBACK_EDITIONS: Edition[] = [
   { id: "fallback-bohicon", ville: "Bohicon", date_debut: "2026-08-13", date_fin: "2026-08-16", description: null },
   { id: "fallback-grand-fenou-higbe", ville: "Cotonou — Place de l'Amazone", date_debut: "2026-10-27", date_fin: "2026-11-01", description: "Grand Fenou Higbé, 4ème édition — le rendez-vous phare de l'année." },
   { id: "fallback-marche-noel", ville: "Cotonou — Palais des Congrès", date_debut: "2026-12-22", date_fin: "2026-12-25", description: "Le Marché de Noël, 3ème édition." },
+  // Tour 2027
+  { id: "fallback-2027-bohicon", ville: "Bohicon", date_debut: "2027-01-11", date_fin: "2027-01-17", description: null },
+  { id: "fallback-2027-lokossa", ville: "Lokossa", date_debut: "2027-02-25", date_fin: "2027-02-28", description: null },
+  { id: "fallback-2027-porto-novo", ville: "Porto-Novo", date_debut: "2027-03-25", date_fin: "2027-03-28", description: null },
+  { id: "fallback-2027-ouidah", ville: "Ouidah", date_debut: "2027-04-29", date_fin: "2027-05-02", description: null },
+  { id: "fallback-2027-abomey", ville: "Abomey", date_debut: "2027-07-08", date_fin: "2027-07-11", description: null },
+  { id: "fallback-2027-grand-fenou", ville: "Cotonou", date_debut: "2027-08-24", date_fin: "2027-08-29", description: "Grand Fenou Higbé, 5ème édition — le rendez-vous phare de l'année." },
+  { id: "fallback-2027-seme", ville: "Sèmè", date_debut: "2027-12-22", date_fin: "2027-12-26", description: null },
 ].map((edition, index) => ({
   ...edition,
   statut: "a_venir" as EditionStatus,
