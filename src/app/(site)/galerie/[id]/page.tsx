@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEditionPhotos } from "@/lib/content";
 import { getEdition } from "@/lib/editions";
-import { SectionHeading } from "@/components/SectionHeading";
-import { PageBackdrop } from "@/components/PageBackdrop";
+import { PosterPage } from "@/components/poster/PosterPage";
+import { PosterHeading } from "@/components/poster/PosterHeading";
 import { MasonryGrid } from "@/components/gallery/MasonryGrid";
 
 /** Page mise en cache par Vercel et régénérée au plus toutes les 5 minutes. */
@@ -30,25 +30,26 @@ export default async function EditionGaleriePage({ params }: PageProps) {
   if (!edition) notFound();
 
   return (
-    <PageBackdrop tone="green">
-      <div className="mx-auto max-w-6xl px-6 py-20 sm:px-10">
+    <PosterPage>
+      <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-10 sm:pt-14">
         <Link
           href="/galerie"
-          className="text-xs font-semibold uppercase tracking-caps text-stone-500 underline underline-offset-4 hover:text-brand-orange"
+          className="text-xs font-semibold uppercase tracking-caps text-brand-brown/80 underline underline-offset-4 hover:text-brand-brown"
         >
           ← Toutes les éditions
         </Link>
-        <SectionHeading
-          as="h1"
-          className="mt-6"
-          eyebrow={new Date(edition.date_debut).toLocaleDateString("fr-FR", {
-            day: "2-digit",
-            month: "long",
-            year: "numeric",
-          })}
-          title={edition.ville}
-          intro={edition.description ?? undefined}
-        />
+        <div className="mt-6">
+          <PosterHeading
+            eyebrow={new Date(`${edition.date_debut}T12:00:00+01:00`).toLocaleDateString("fr-FR", {
+              timeZone: "Africa/Porto-Novo",
+              day: "2-digit",
+              month: "long",
+              year: "numeric",
+            })}
+            title={edition.ville}
+            intro={edition.description ?? undefined}
+          />
+        </div>
         {photos.length > 0 ? (
           <MasonryGrid photos={photos} />
         ) : (
@@ -68,6 +69,6 @@ export default async function EditionGaleriePage({ params }: PageProps) {
           </div>
         )}
       </div>
-    </PageBackdrop>
+    </PosterPage>
   );
 }
