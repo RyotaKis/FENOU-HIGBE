@@ -7,12 +7,12 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Lightbox } from "@/components/gallery/Lightbox";
 
 /** Galerie en mosaïque « masonry » : chaque photo garde ses proportions. */
-export function MasonryGrid({ photos }: { photos: EditionPhoto[] }) {
+export function MasonryGrid({ photos, className = "mt-10" }: { photos: EditionPhoto[]; className?: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <>
-      <div className="mt-10 columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4">
+      <div className={`${className} columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4`}>
         {photos.map((photo, index) => (
           <Reveal
             key={photo.id}

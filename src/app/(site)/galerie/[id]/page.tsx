@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEditionPhotos } from "@/lib/content";
+import { photosForEdition } from "@/lib/highlights";
 import { getEdition } from "@/lib/editions";
 import { PosterPage } from "@/components/poster/PosterPage";
 import { PosterHeading } from "@/components/poster/PosterHeading";
@@ -25,9 +26,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function EditionGaleriePage({ params }: PageProps) {
   const { id } = await params;
-  const [edition, photos] = await Promise.all([getEdition(id), getEditionPhotos(id)]);
+  const [edition, ownPhotos] = await Promise.all([getEdition(id), getEditionPhotos(id)]);
 
   if (!edition) notFound();
+  const photos = photosForEdition(edition, ownPhotos);
 
   return (
     <PosterPage>

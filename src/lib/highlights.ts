@@ -21,3 +21,19 @@ export const HIGHLIGHT_PHOTOS: EditionPhoto[] = [
   width: width as number,
   height: height as number,
 }));
+
+/**
+ * Photos d'une édition : celles ajoutées dans l'admin ; à défaut, pour le
+ * Grand Fenou Higbé 2026, les photos phares ci-dessus (elles en sont issues).
+ */
+export function photosForEdition(
+  edition: { id: string; date_debut: string; description: string | null },
+  allPhotos: EditionPhoto[],
+): EditionPhoto[] {
+  const own = allPhotos.filter((photo) => photo.edition_id === edition.id);
+  if (own.length > 0) return own;
+  if (edition.date_debut.startsWith("2026") && /grand fenou higb/i.test(edition.description ?? "")) {
+    return HIGHLIGHT_PHOTOS;
+  }
+  return [];
+}

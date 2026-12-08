@@ -4,7 +4,7 @@ import { getAllEditions, isEditionOver } from "@/lib/editions";
 import { getWhatsAppLink, EXPOSANT_MESSAGE } from "@/lib/whatsapp";
 import { HeroNextEdition } from "@/components/home/HeroNextEdition";
 import { getEditionPhotos, getKeyStats } from "@/lib/content";
-import { HIGHLIGHT_PHOTOS } from "@/lib/highlights";
+import { HIGHLIGHT_PHOTOS, photosForEdition } from "@/lib/highlights";
 import { HowToExhibit, DEFAULT_EXHIBIT_STEPS } from "@/components/home/HowToExhibit";
 import { PastEditions, type PastEditionTab } from "@/components/home/PastEditions";
 import { PartnersCall } from "@/components/home/PartnersCall";
@@ -115,7 +115,7 @@ export default async function AccueilPage() {
         timeZone: "Africa/Porto-Novo",
       }),
       href: `/galerie/${edition.id}`,
-      photos: photos.filter((photo) => photo.edition_id === edition.id),
+      photos: photosForEdition(edition, photos),
     }))
     .filter((tab) => tab.photos.length > 0)
     .reverse();
