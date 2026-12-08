@@ -505,7 +505,7 @@ export default async function AccueilPage() {
       {/* Hero — toujours en tête, structurellement à part (pleine hauteur, pas un ChapterSection) */}
       <section
         id="hero"
-        className="relative -mt-[72px] flex min-h-svh flex-col items-start justify-end overflow-hidden px-5 pb-8 pt-24 text-white sm:px-10 sm:pb-12 md:-mt-14"
+        className="relative -mt-[72px] flex flex-col items-start justify-start overflow-hidden px-5 pb-10 pt-[92px] text-white sm:min-h-svh sm:justify-end sm:px-10 sm:pb-12 sm:pt-24 md:-mt-14"
       >
         <HeroMedia overrideImage={hero?.image} />
         <HeroIntro>

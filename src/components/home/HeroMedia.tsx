@@ -36,7 +36,7 @@ export function HeroMedia({ mode = "image", videoSrc, overrideImage }: HeroMedia
           // Aperçu flou intégré au HTML : l'image s'affiche immédiatement en
           // basse définition puis se précise, au lieu d'un fond vide.
           placeholder={overrideImage ? "empty" : "blur"}
-          className="object-cover object-[50%_78%] max-sm:origin-[50%_95%] max-sm:scale-[1.7]"
+          className="object-cover object-[50%_78%] max-sm:origin-[50%_90%] max-sm:scale-125"
         />
       )}
       {/* Voiles légers : la foule (bas de la photo) reste lisible */}
