@@ -40,6 +40,10 @@ export const SONITA_SOCIALS: SocialLink[] = [
 ];
 
 export const SOCIALS_BY_VENTURE: Record<string, SocialLink[]> = {
+  // Concours et soirées du Fenou Higbé : comptes officiels du Fenou Higbé
+  "Fenou Startup Challenge": FENOU_HIGBE_SOCIALS,
+  "African Food Challenge": FENOU_HIGBE_SOCIALS,
+  "Fenou Xwé": FENOU_HIGBE_SOCIALS,
   "Fenou Foods & Packaging": FOODS_PACKAGING_SOCIALS,
   "Fenou Moments": FENOU_MOMENTS_SOCIALS,
   "Le Gala des Fenouloves": GALA_FENOULOVES_SOCIALS,

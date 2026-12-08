@@ -138,6 +138,7 @@ export const PAGE_CONTENT_SCHEMA: PageDef[] = [
         { key: "name", label: "Nom", type: "text" },
         { key: "year", label: "Année", type: "text" },
         { key: "description", label: "Description", type: "textarea" },
+        { key: "gallery", label: "Photos « en images » (adresses, une par ligne)", type: "textarea" },
       ]),
       single("bio", "Biographie de la fondatrice", [
         { key: "eyebrow", label: "Sur-titre", type: "text" },

@@ -7,11 +7,36 @@ export type Venture = Record<string, string> & {
   image?: string;
   darkImage?: string;
   applyHref?: string;
+  /** Photos « en images », séparées par des virgules ou des retours à la ligne. */
+  gallery?: string;
 };
+
+/** Liste des photos d'une initiative. */
+export function ventureGallery(venture: Venture): string[] {
+  return (venture.gallery ?? "")
+    .split(/[\n,]/)
+    .map((url) => url.trim())
+    .filter(Boolean);
+}
+
+/**
+ * Complète une initiative saisie dans l'admin avec les valeurs par défaut
+ * du même nom (logo, catégorie, photos…) quand elles manquent.
+ */
+export function withVentureDefaults(venture: Venture): Venture {
+  const base = DEFAULT_VENTURES.find((item) => item.name === venture.name);
+  if (!base) return { ...venture, category: venture.category ?? "autre" };
+  const merged: Venture = { ...base };
+  for (const [key, value] of Object.entries(venture)) {
+    if (value) merged[key] = value;
+  }
+  return merged;
+}
 
 export const DEFAULT_VENTURES: Venture[] = [
   {
     name: "Fenou Foods & Packaging",
+    gallery: "/images/initiatives/initiative-foods-packaging.jpg",
     year: "2016",
     category: "marque",
     description:
@@ -20,6 +45,7 @@ export const DEFAULT_VENTURES: Venture[] = [
   },
   {
     name: "Fenou Moments",
+    gallery: "/images/marche-fenou.jpg, /images/prestation-artiste.jpg, /images/neon-fenou.jpg, /images/fenou-xwe-photo.jpg, /images/caravane.jpg",
     year: "",
     category: "marque",
     description:
@@ -28,6 +54,7 @@ export const DEFAULT_VENTURES: Venture[] = [
   },
   {
     name: "Le Gala des Fenouloves",
+    gallery: "/images/initiatives/gala-fenouloves-v2.png",
     year: "édition 3",
     category: "marque",
     description:
@@ -36,6 +63,7 @@ export const DEFAULT_VENTURES: Venture[] = [
   },
   {
     name: "Fenou Startup Challenge",
+    gallery: "/images/startup-challenge.jpg",
     year: "",
     category: "concours",
     description:
@@ -46,6 +74,7 @@ export const DEFAULT_VENTURES: Venture[] = [
   },
   {
     name: "African Food Challenge",
+    gallery: "/images/food-challenge.jpg",
     year: "",
     category: "concours",
     description:
@@ -55,6 +84,7 @@ export const DEFAULT_VENTURES: Venture[] = [
   },
   {
     name: "Fenou Xwé",
+    gallery: "/images/fenou-xwe-photo.jpg",
     year: "",
     category: "concours",
     description:
