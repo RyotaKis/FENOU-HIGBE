@@ -4,7 +4,9 @@ import type { Edition, EditionStatus } from "@/lib/types";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { TimelineProgress } from "@/components/TimelineProgress";
+import Image from "next/image";
 import Link from "next/link";
+import { getEditionPhotos } from "@/lib/content";
 import { Reveal } from "@/components/motion/Reveal";
 import { getPageContent, pick } from "@/lib/pageContent";
 
@@ -22,17 +24,47 @@ const STATUS_LABEL: Record<EditionStatus, string> = {
 const STATUS_STYLE: Record<EditionStatus, string> = {
   a_venir: "bg-brand-yellow text-stone-950",
   en_cours: "bg-brand-orange text-white",
-  terminee: "bg-stone-200 text-stone-600",
+  terminee: "bg-white/90 text-stone-700",
 };
+
+/**
+ * Photo d'illustration d'une étape, tant qu'aucune photo de l'étape n'a été
+ * ajoutée depuis l'admin (Galerie photo) : la première photo réelle prend le dessus.
+ */
+const ILLUSTRATIONS = [
+  "/images/prestation-artiste.jpg",
+  "/images/marche-stands-jour.jpg",
+  "/images/marche-fenou.jpg",
+  "/images/food-challenge.jpg",
+  "/images/caravane.jpg",
+  "/images/startup-challenge.jpg",
+  "/images/fenou-xwe-photo.jpg",
+];
+
+function illustrationFor(edition: Edition, index: number) {
+  if (/amazone/i.test(edition.ville)) return "/images/hero.jpg";
+  if (/noël/i.test(edition.description ?? "")) return "/images/neon-fenou.jpg";
+  return ILLUSTRATIONS[index % ILLUSTRATIONS.length];
+}
+
+function formatDate(date: string, withYear: boolean) {
+  return new Date(`${date}T12:00:00+01:00`).toLocaleDateString("fr-FR", {
+    timeZone: "Africa/Porto-Novo",
+    day: "2-digit",
+    month: "long",
+    ...(withYear ? { year: "numeric" } : {}),
+  });
+}
 
 function isFlagshipEdition(edition: Edition) {
   return /grand fenou higb|marché de noël/i.test(edition.description ?? "");
 }
 
 export default async function Tour2026Page() {
-  const [allEditions, content] = await Promise.all([
+  const [allEditions, content, photos] = await Promise.all([
     getAllEditions(),
     getPageContent("tour-2026"),
+    getEditionPhotos(),
   ]);
   const hero = content.hero;
   // Le calendrier 2027 a sa propre page (/a-venir).
@@ -71,47 +103,53 @@ export default async function Tour2026Page() {
                   }`}
                 />
                 <article
-                  className={`rounded-2xl border p-5 sm:p-6 ${
-                    isFlagship
-                      ? "border-brand-orange/40 bg-white/85"
-                      : "border-ink/10 bg-white/55"
+                  className={`group relative flex flex-col justify-end overflow-hidden rounded-2xl p-5 text-white shadow-warm sm:p-6 ${
+                    isFlagship ? "min-h-80 ring-2 ring-brand-yellow/70" : "min-h-64"
                   }`}
                 >
+                  <Image
+                    src={
+                      edition.cover_image_url ??
+                      photos.find((photo) => photo.edition_id === edition.id)?.url ??
+                      illustrationFor(edition, index)
+                    }
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 720px, 100vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-linear-to-t from-ink/95 via-ink/60 to-ink/10"
+                  />
                   <span
-                    className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${STATUS_STYLE[edition.statut]}`}
+                    className={`absolute left-5 top-5 inline-block rounded-full px-3 py-1 text-xs font-semibold sm:left-6 sm:top-6 ${STATUS_STYLE[edition.statut]}`}
                   >
                     {STATUS_LABEL[edition.statut]}
                   </span>
-                  <h2
-                    className={`mt-3 font-bold ${isFlagship ? "text-2xl" : "text-xl"}`}
-                  >
-                    {edition.ville}
-                  </h2>
-                  <p className="mt-1 text-sm text-stone-500">
-                    {new Date(edition.date_debut).toLocaleDateString("fr-FR", {
-                      day: "2-digit",
-                      month: "long",
-                    })}
-                    {" – "}
-                    {new Date(edition.date_fin).toLocaleDateString("fr-FR", {
-                      day: "2-digit",
-                      month: "long",
-                      year: "numeric",
-                    })}
-                  </p>
-                  {edition.description && (
-                    <p className="mt-3 text-stone-600">
-                      {edition.description}
-                    </p>
-                  )}
-                  {edition.statut === "terminee" && (
-                    <Link
-                      href={`/galerie/${edition.id}`}
-                      className="mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-semibold uppercase tracking-caps text-white transition hover:bg-brand-orange"
+                  <div className="relative">
+                    <h2
+                      className={`font-bold leading-tight ${isFlagship ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"}`}
                     >
-                      Revivre cette étape →
-                    </Link>
-                  )}
+                      {edition.ville}
+                    </h2>
+                    <p className="mt-1 text-sm font-semibold text-brand-yellow">
+                      {formatDate(edition.date_debut, false)} – {formatDate(edition.date_fin, true)}
+                    </p>
+                    {edition.description && (
+                      <p className="mt-2 max-w-xl text-sm text-white/85 sm:text-base">
+                        {edition.description}
+                      </p>
+                    )}
+                    {edition.statut === "terminee" && (
+                      <Link
+                        href={`/galerie/${edition.id}`}
+                        className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-yellow px-4 py-2 text-xs font-semibold uppercase tracking-caps text-stone-950 transition hover:bg-white"
+                      >
+                        Revivre cette étape →
+                      </Link>
+                    )}
+                  </div>
                 </article>
               </li>
             </Reveal>
