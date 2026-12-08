@@ -2,10 +2,13 @@ import type { ReactNode } from "react";
 
 type PageBackdropProps = {
   children: ReactNode;
-  tone?: "yellow" | "green" | "orange";
+  tone?: "yellow" | "green" | "orange" | "sunset";
 };
 
 const GRADIENTS: Record<NonNullable<PageBackdropProps["tone"]>, string> = {
+  /** Dégradé vertical crème → jaune orangé */
+  sunset:
+    "linear-gradient(180deg, var(--background) 0%, var(--color-brand-cream) 40%, color-mix(in oklab, var(--color-brand-yellow) 55%, var(--color-brand-cream)) 100%)",
   yellow:
     "radial-gradient(70rem 34rem at 88% -12%, color-mix(in oklab, var(--color-brand-yellow) 20%, transparent), transparent 70%)",
   green:

@@ -4,6 +4,7 @@ import type { Edition, EditionStatus } from "@/lib/types";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { TimelineProgress } from "@/components/TimelineProgress";
+import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { getPageContent, pick } from "@/lib/pageContent";
 
@@ -38,7 +39,7 @@ export default async function Tour2026Page() {
   const editions = allEditions.filter((edition) => edition.date_debut.startsWith("2026"));
 
   return (
-    <PageBackdrop tone="yellow">
+    <PageBackdrop tone="sunset">
     <div className="mx-auto max-w-4xl px-5 py-12 sm:px-10 sm:py-16">
       <SectionHeading
         as="h1"
@@ -72,8 +73,8 @@ export default async function Tour2026Page() {
                 <article
                   className={`rounded-2xl border p-5 sm:p-6 ${
                     isFlagship
-                      ? "border-brand-orange/30 bg-brand-cream"
-                      : "border-stone-200"
+                      ? "border-brand-orange/40 bg-white/85"
+                      : "border-ink/10 bg-white/55"
                   }`}
                 >
                   <span
@@ -102,6 +103,14 @@ export default async function Tour2026Page() {
                     <p className="mt-3 text-stone-600">
                       {edition.description}
                     </p>
+                  )}
+                  {edition.statut === "terminee" && (
+                    <Link
+                      href={`/galerie/${edition.id}`}
+                      className="mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-semibold uppercase tracking-caps text-white transition hover:bg-brand-orange"
+                    >
+                      Revivre cette étape →
+                    </Link>
                   )}
                 </article>
               </li>

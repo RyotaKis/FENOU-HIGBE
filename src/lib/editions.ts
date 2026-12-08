@@ -83,6 +83,13 @@ export async function getNextEdition(): Promise<Edition | null> {
 }
 
 export async function getEdition(id: string): Promise<Edition | null> {
+  // Calendrier de secours (base vide) : identifiants « fallback-… ».
+  if (id.startsWith("fallback-")) {
+    const edition = FALLBACK_EDITIONS.find((item) => item.id === id);
+    return edition
+      ? { ...edition, statut: deriveStatus(edition.date_debut, edition.date_fin) }
+      : null;
+  }
   try {
     const { data } = await createPublicClient()
       .from("editions")

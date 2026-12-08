@@ -27,7 +27,7 @@ export default async function EditionGaleriePage({ params }: PageProps) {
   const { id } = await params;
   const [edition, photos] = await Promise.all([getEdition(id), getEditionPhotos(id)]);
 
-  if (!edition || photos.length === 0) notFound();
+  if (!edition) notFound();
 
   return (
     <PageBackdrop tone="green">
@@ -49,7 +49,24 @@ export default async function EditionGaleriePage({ params }: PageProps) {
           title={edition.ville}
           intro={edition.description ?? undefined}
         />
-        <MasonryGrid photos={photos} />
+        {photos.length > 0 ? (
+          <MasonryGrid photos={photos} />
+        ) : (
+          <div className="mt-10 rounded-2xl border border-ink/10 bg-white/60 p-6 sm:p-8">
+            <p className="font-display text-xl font-bold">
+              Les photos de cette étape arrivent bientôt.
+            </p>
+            <p className="mt-2 text-stone-600">
+              En attendant, retrouvez les temps forts du Fenou Higbé dans la galerie.
+            </p>
+            <Link
+              href="/galerie"
+              className="mt-5 inline-flex rounded-full bg-ink px-4 py-2 text-xs font-semibold uppercase tracking-caps text-white transition hover:bg-brand-orange"
+            >
+              Voir la galerie →
+            </Link>
+          </div>
+        )}
       </div>
     </PageBackdrop>
   );
