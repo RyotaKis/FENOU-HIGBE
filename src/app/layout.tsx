@@ -51,6 +51,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
+      // Le script de l'écran d'accueil pose data-splash avant React.
+      suppressHydrationWarning
       className={`${montserrat.variable} ${poppins.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
