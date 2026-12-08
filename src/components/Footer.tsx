@@ -5,6 +5,7 @@ import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { Reveal } from "@/components/motion/Reveal";
 import { SocialLinks } from "@/components/SocialLinks";
 import { FENOU_HIGBE_SOCIALS } from "@/lib/socialLinks";
+import { CitySkyline } from "@/components/poster/CitySkyline";
 
 const NAV_LINKS = [
   { href: "/", label: "Accueil" },
@@ -19,7 +20,12 @@ export async function Footer() {
   const logo = await getSiteLogo();
 
   return (
-    <footer className="grain relative mt-auto overflow-hidden border-t border-white/10 bg-brown px-4 pb-24 pt-12 text-stone-300 sm:pb-16">
+    <footer className="footer-site relative z-10 mt-auto">
+      {/* Silhouette des villes du Bénin, posée sur le haut du pied de page */}
+      <div aria-hidden="true" className="footer-skyline pointer-events-none text-brand-brown">
+        <CitySkyline />
+      </div>
+      <div className="grain relative -mt-px overflow-hidden bg-brand-brown px-4 pb-24 pt-6 text-stone-300 sm:pb-16">
       <Reveal className="relative mx-auto grid max-w-6xl gap-12 sm:grid-cols-3" y={16}>
         <div>
           <Image
@@ -76,6 +82,7 @@ export async function Footer() {
       <p className="relative mx-auto mt-12 max-w-6xl border-t border-white/10 pt-6 text-xs text-stone-500">
         © {new Date().getFullYear()} Fenou Higbé. Tous droits réservés.
       </p>
+      </div>
     </footer>
   );
 }

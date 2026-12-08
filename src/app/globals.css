@@ -223,3 +223,25 @@ p {
 .spin-slow {
   animation: spin-slow 120s linear infinite;
 }
+
+/* Silhouette des villes du pied de page (toutes les pages) */
+:root {
+  --skyline-h: 110px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --skyline-h: 170px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --skyline-h: 220px;
+  }
+}
+
+/* Sur les pages « affiche », la silhouette remonte sur le fond jaune */
+body:has(.poster-page) .footer-skyline {
+  margin-top: calc(-1 * var(--skyline-h));
+}

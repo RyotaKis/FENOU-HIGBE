@@ -4,7 +4,7 @@ export function CitySkyline() {
         <svg
       viewBox="0 0 1200 300"
       preserveAspectRatio="xMidYMax slice"
-      className="block h-[150px] w-full fill-current sm:h-[240px] lg:h-[300px] [&_.ln]:stroke-[#f5bd2a] [&_.ln]:stroke-2 [&_.win]:fill-[#f5bd2a]/70"
+      className="block h-(--skyline-h) w-full fill-current [&_.ln]:stroke-[#f5bd2a] [&_.ln]:stroke-2 [&_.win]:fill-[#f5bd2a]/70"
     >
     <path d="M0 130 Q600 310 1200 130 V300 H0 Z"/>
     <rect x="22" y="79" width="46" height="110"/>
