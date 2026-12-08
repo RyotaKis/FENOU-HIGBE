@@ -161,7 +161,7 @@ export default async function AccueilPage() {
 
   const chapters: Record<ChapterKey, React.ReactNode> = {
     manifeste: (
-      <ChapterSection tone="dark" className="text-center">
+      <ChapterSection tone="gold" className="text-center">
         <Reveal delay={0.1}>
           {manifeste?.quote ? (
             <blockquote className="mx-auto mt-6 max-w-4xl font-display text-3xl leading-tight sm:text-5xl">
@@ -170,7 +170,7 @@ export default async function AccueilPage() {
           ) : (
             <blockquote className="mx-auto mt-6 max-w-4xl font-display text-3xl leading-tight sm:text-5xl">
               &laquo; Ce n&apos;est pas un simple événement. C&apos;est un{" "}
-              <span className="italic text-brand-yellow">mouvement</span>. &raquo;
+              <span className="italic underline decoration-2 underline-offset-8">mouvement</span>. &raquo;
             </blockquote>
           )}
         </Reveal>
@@ -438,7 +438,7 @@ export default async function AccueilPage() {
     ),
 
     editions_passees: (
-      <ChapterSection tone="dark">
+      <ChapterSection tone="cream">
         <SectionHeading
           eyebrow={pick(passees, "eyebrow", "Les éditions passées")}
           title={pick(passees, "title", "Ce qu'on a vécu ensemble")}
@@ -447,7 +447,6 @@ export default async function AccueilPage() {
             "intro",
             "Des villes, des stands, des rencontres : revivez chaque étape du Tour en images.",
           )}
-          tone="dark"
         />
         <PastEditions tabs={pastTabs} />
       </ChapterSection>

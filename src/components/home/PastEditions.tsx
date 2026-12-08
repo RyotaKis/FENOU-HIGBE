@@ -23,7 +23,7 @@ export function PastEditions({ tabs }: { tabs: PastEditionTab[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const tab = tabs[active];
   if (!tab) return null;
-  const photos = tab.photos.slice(0, 9);
+  const photos = tab.photos.slice(0, 8);
 
   return (
     <div className="mt-10">
@@ -46,7 +46,7 @@ export function PastEditions({ tabs }: { tabs: PastEditionTab[] }) {
               className={`shrink-0 rounded-full border px-4 py-2 text-left text-xs font-semibold uppercase tracking-caps transition ${
                 index === active
                   ? "border-brand-yellow bg-brand-yellow text-neutral-950"
-                  : "border-white/20 text-white/70 hover:border-white/50 hover:text-white"
+                  : "border-black/15 text-neutral-600 hover:border-black/40 hover:text-neutral-950"
               }`}
             >
               {item.label}
@@ -57,21 +57,21 @@ export function PastEditions({ tabs }: { tabs: PastEditionTab[] }) {
       )}
 
       {/* Mosaïque « masonry » : chaque photo garde ses proportions */}
-      <div role="tabpanel" className="mt-6 columns-2 gap-3 sm:columns-3 sm:gap-4">
+      <div role="tabpanel" className="mt-6 columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4">
         {photos.map((photo, index) => (
           <button
             key={photo.id}
             type="button"
             onClick={() => setOpenIndex(index)}
             aria-label={photo.alt ? `Agrandir : ${photo.alt}` : "Agrandir la photo"}
-            className="group mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow sm:mb-4"
+            className={`group mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl bg-black/5 ${index >= 6 ? "max-sm:hidden" : ""} focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow sm:mb-4`}
           >
             <Image
               src={photo.url}
               alt={photo.alt ?? ""}
               width={photo.width ?? 0}
               height={photo.height ?? 0}
-              sizes="(min-width: 640px) 33vw, 50vw"
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
               style={{ width: "100%", height: "auto" }}
               className="transition-transform duration-500 group-hover:scale-105"
             />
@@ -81,7 +81,7 @@ export function PastEditions({ tabs }: { tabs: PastEditionTab[] }) {
 
       <Link
         href={tab.href}
-        className="mt-4 inline-block text-xs font-semibold uppercase tracking-caps text-white underline underline-offset-4 hover:text-brand-yellow"
+        className="mt-4 inline-block text-xs font-semibold uppercase tracking-caps text-neutral-900 underline underline-offset-4 hover:text-brand-orange"
       >
         Voir toutes les photos →
       </Link>
