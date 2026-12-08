@@ -49,7 +49,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
       {open && (
         <>
           <motion.div
-            className="fixed inset-0 z-40 bg-black/40"
+            className="fixed inset-0 z-40 bg-ink/40"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -60,7 +60,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
             id="mobile-nav-drawer"
             role="dialog"
             aria-label="Menu"
-            className="fixed inset-y-0 right-0 z-50 flex w-4/5 max-w-sm flex-col border-l border-black/5 bg-white/80 px-6 py-8 shadow-xl backdrop-blur-xl"
+            className="fixed inset-y-0 right-0 z-50 flex w-4/5 max-w-sm flex-col border-l border-ink/5 bg-white/80 px-6 py-8 shadow-xl backdrop-blur-xl"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -74,7 +74,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
                 type="button"
                 onClick={close}
                 aria-label="Fermer le menu"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 text-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
               >
                 ×
               </button>
@@ -108,7 +108,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
         aria-controls="mobile-nav-drawer"
         aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-black/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+        className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-ink/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
       >
         <span
           className={`h-0.5 w-5 bg-current transition-transform ${open ? "translate-y-2 rotate-45" : ""}`}

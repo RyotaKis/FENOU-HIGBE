@@ -40,8 +40,8 @@ export function HeroMedia({ mode = "image", videoSrc, overrideImage }: HeroMedia
         />
       )}
       {/* Voiles légers : la foule (bas de la photo) reste lisible */}
-      <div className="absolute inset-0 bg-linear-to-b from-black/60 via-black/25 to-black/70" />
-      <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/25 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-b from-ink/60 via-ink/25 to-ink/70" />
+      <div className="absolute inset-0 bg-linear-to-r from-ink/70 via-ink/25 to-transparent" />
     </div>
   );
 }

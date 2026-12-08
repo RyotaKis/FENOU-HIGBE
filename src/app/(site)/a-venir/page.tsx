@@ -91,8 +91,8 @@ export default async function AVenirPage() {
                       filled
                         ? "border-brand-yellow/50 bg-white shadow-warm-sm"
                         : recurring
-                          ? "border-black/5 bg-pinkblack text-white"
-                          : "border-black/5 bg-white/50"
+                          ? "border-ink/5 bg-brown text-white"
+                          : "border-ink/5 bg-white/50"
                     }`}
                   >
                     <p
@@ -110,9 +110,9 @@ export default async function AVenirPage() {
                             <p className="font-display text-lg font-bold leading-tight">
                               {edition.ville}
                             </p>
-                            <p className="text-sm text-neutral-600">{formatRange(edition)}</p>
+                            <p className="text-sm text-stone-600">{formatRange(edition)}</p>
                             {edition.description && (
-                              <p className="mt-1 text-sm text-neutral-500">{edition.description}</p>
+                              <p className="mt-1 text-sm text-stone-500">{edition.description}</p>
                             )}
                           </li>
                         ))}
@@ -125,7 +125,7 @@ export default async function AVenirPage() {
                         <p className="mt-1 text-sm text-white/70">{recurring.text}</p>
                       </>
                     ) : (
-                      <p className="mt-3 text-sm text-neutral-500">
+                      <p className="mt-3 text-sm text-stone-500">
                         Édition du Tour — ville et dates à annoncer.
                       </p>
                     )}

@@ -23,7 +23,7 @@ export const DEFAULT_EXHIBIT_STEPS: ExhibitStep[] = [
   },
 ];
 
-const STEP_COLORS = ["bg-brand-yellow text-neutral-950", "bg-brand-orange text-white", "bg-brand-pink text-white", "bg-white text-neutral-950"];
+const STEP_COLORS = ["bg-brand-yellow text-stone-950", "bg-brand-orange text-white", "bg-brand-cream text-stone-950", "bg-white text-stone-950"];
 
 /** « Comment exposer » : le parcours de l'exposant en étapes numérotées. */
 export function HowToExhibit({ steps }: { steps: ExhibitStep[] }) {

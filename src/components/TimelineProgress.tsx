@@ -18,7 +18,7 @@ export function TimelineProgress({ children }: { children: ReactNode }) {
 
   return (
     <div ref={ref} className="relative">
-      <div aria-hidden="true" className="absolute inset-y-0 left-0 w-px bg-neutral-200" />
+      <div aria-hidden="true" className="absolute inset-y-0 left-0 w-px bg-stone-200" />
       {!shouldReduceMotion && (
         <motion.div
           aria-hidden="true"

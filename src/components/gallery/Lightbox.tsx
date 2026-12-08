@@ -44,7 +44,7 @@ export function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) 
           role="dialog"
           aria-modal="true"
           aria-label="Photo en plein écran"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-10"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4 sm:p-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

@@ -19,9 +19,9 @@ const STATUS_LABEL: Record<EditionStatus, string> = {
 };
 
 const STATUS_STYLE: Record<EditionStatus, string> = {
-  a_venir: "bg-brand-yellow text-neutral-950",
+  a_venir: "bg-brand-yellow text-stone-950",
   en_cours: "bg-brand-orange text-white",
-  terminee: "bg-neutral-200 text-neutral-600",
+  terminee: "bg-stone-200 text-stone-600",
 };
 
 function isFlagshipEdition(edition: Edition) {
@@ -73,7 +73,7 @@ export default async function Tour2026Page() {
                   className={`rounded-2xl border p-5 sm:p-6 ${
                     isFlagship
                       ? "border-brand-orange/30 bg-brand-cream"
-                      : "border-neutral-200"
+                      : "border-stone-200"
                   }`}
                 >
                   <span
@@ -86,7 +86,7 @@ export default async function Tour2026Page() {
                   >
                     {edition.ville}
                   </h2>
-                  <p className="mt-1 text-sm text-neutral-500">
+                  <p className="mt-1 text-sm text-stone-500">
                     {new Date(edition.date_debut).toLocaleDateString("fr-FR", {
                       day: "2-digit",
                       month: "long",
@@ -99,7 +99,7 @@ export default async function Tour2026Page() {
                     })}
                   </p>
                   {edition.description && (
-                    <p className="mt-3 text-neutral-600">
+                    <p className="mt-3 text-stone-600">
                       {edition.description}
                     </p>
                   )}

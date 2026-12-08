@@ -9,7 +9,7 @@ const GRADIENTS: Record<NonNullable<PageBackdropProps["tone"]>, string> = {
   yellow:
     "radial-gradient(70rem 34rem at 88% -12%, color-mix(in oklab, var(--color-brand-yellow) 20%, transparent), transparent 70%)",
   green:
-    "radial-gradient(70rem 34rem at -10% -5%, color-mix(in oklab, var(--color-brand-pink) 10%, transparent), transparent 70%)",
+    "radial-gradient(70rem 34rem at -10% -5%, color-mix(in oklab, var(--color-brand-brown) 8%, transparent), transparent 70%)",
   orange:
     "radial-gradient(70rem 34rem at 100% 100%, color-mix(in oklab, var(--color-brand-yellow) 16%, transparent), transparent 70%)",
 };

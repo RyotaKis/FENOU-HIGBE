@@ -34,8 +34,8 @@ export function InitiativesTeaser({ ventures, eyebrow, title, intro }: Initiativ
             <Reveal delay={index * 0.05} className="h-full">
               <Link
                 href="/initiatives"
-                className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-black/5 transition-shadow hover:shadow-warm ${
-                  venture.darkImage === "true" ? "bg-pinkblack text-white" : "bg-white"
+                className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-ink/5 transition-shadow hover:shadow-warm ${
+                  venture.darkImage === "true" ? "bg-brown text-white" : "bg-white"
                 }`}
               >
                 <span className="flex h-28 items-center justify-center p-4">
@@ -58,12 +58,12 @@ export function InitiativesTeaser({ ventures, eyebrow, title, intro }: Initiativ
       </ul>
 
       {others.length > 0 && (
-        <p className="mt-6 text-sm text-neutral-600">
+        <p className="mt-6 text-sm text-stone-600">
           Et aussi :{" "}
           {others.map((venture, index) => (
             <span key={venture.name}>
               {index > 0 && " · "}
-              <span className="font-semibold text-neutral-900">{venture.name}</span>
+              <span className="font-semibold text-stone-900">{venture.name}</span>
             </span>
           ))}
         </p>

@@ -31,7 +31,7 @@ export function VisitorReviews() {
         <p className="text-xs font-semibold uppercase tracking-caps text-brand-orange">
           Ils en parlent
         </p>
-        <p className="text-xs text-neutral-500 sm:hidden">Faites défiler →</p>
+        <p className="text-xs text-stone-500 sm:hidden">Faites défiler →</p>
       </div>
       {/* Mobile : carrousel horizontal ; ordinateur : grille en mosaïque */}
       <ul className="-mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:block sm:columns-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:*:mb-4 lg:columns-3">
@@ -41,25 +41,25 @@ export function VisitorReviews() {
             className="w-[80%] shrink-0 snap-start break-inside-avoid sm:w-auto"
           >
             <Reveal delay={index * 0.05}>
-              <figure className="relative h-full rounded-2xl border border-black/5 bg-white p-5 shadow-warm-sm sm:p-6">
+              <figure className="relative h-full rounded-2xl border border-ink/5 bg-white p-5 shadow-warm-sm sm:p-6">
                 <span
                   aria-hidden="true"
                   className="absolute right-5 top-2 font-display text-6xl leading-none text-brand-yellow/50"
                 >
                   &rdquo;
                 </span>
-                <blockquote className="relative font-sans text-base font-medium leading-relaxed text-neutral-900">
+                <blockquote className="relative font-sans text-base font-medium leading-relaxed text-stone-900">
                   {review.text}
                 </blockquote>
-                <figcaption className="mt-4 flex items-center gap-3 text-xs text-neutral-500">
+                <figcaption className="mt-4 flex items-center gap-3 text-xs text-stone-500">
                   <span
                     aria-hidden="true"
-                    className="flex h-8 w-8 items-center justify-center rounded-full bg-pinkblack text-[11px] font-bold text-brand-yellow"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-brown text-[11px] font-bold text-brand-yellow"
                   >
                     FH
                   </span>
                   <span>
-                    <span className="block font-semibold text-neutral-800">Visiteur·se</span>
+                    <span className="block font-semibold text-stone-800">Visiteur·se</span>
                     {review.tag} · commentaire sur nos réseaux
                   </span>
                 </figcaption>

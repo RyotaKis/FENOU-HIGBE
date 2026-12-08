@@ -45,8 +45,8 @@ export function PastEditions({ tabs }: { tabs: PastEditionTab[] }) {
               }}
               className={`shrink-0 rounded-full border px-4 py-2 text-left text-xs font-semibold uppercase tracking-caps transition ${
                 index === active
-                  ? "border-brand-yellow bg-brand-yellow text-neutral-950"
-                  : "border-black/15 text-neutral-600 hover:border-black/40 hover:text-neutral-950"
+                  ? "border-brand-yellow bg-brand-yellow text-stone-950"
+                  : "border-ink/15 text-stone-600 hover:border-ink/40 hover:text-stone-950"
               }`}
             >
               {item.label}
@@ -64,7 +64,7 @@ export function PastEditions({ tabs }: { tabs: PastEditionTab[] }) {
             type="button"
             onClick={() => setOpenIndex(index)}
             aria-label={photo.alt ? `Agrandir : ${photo.alt}` : "Agrandir la photo"}
-            className={`group mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl bg-black/5 ${index >= 6 ? "max-sm:hidden" : ""} focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow sm:mb-4`}
+            className={`group mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl bg-ink/5 ${index >= 6 ? "max-sm:hidden" : ""} focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow sm:mb-4`}
           >
             <Image
               src={photo.url}
@@ -81,7 +81,7 @@ export function PastEditions({ tabs }: { tabs: PastEditionTab[] }) {
 
       <Link
         href={tab.href}
-        className="mt-4 inline-block text-xs font-semibold uppercase tracking-caps text-neutral-900 underline underline-offset-4 hover:text-brand-orange"
+        className="mt-4 inline-block text-xs font-semibold uppercase tracking-caps text-stone-900 underline underline-offset-4 hover:text-brand-orange"
       >
         Voir toutes les photos →
       </Link>

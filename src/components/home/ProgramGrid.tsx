@@ -95,7 +95,7 @@ export function ProgramGrid({
             delay={index * 0.05}
             className={`${mobileSpan} ${desktopSpan} ${big ? "row-span-2 sm:row-span-2" : ""}`}
           >
-            <article className="group relative flex h-full flex-col justify-end overflow-hidden rounded-2xl bg-pinkblack p-4 sm:p-5">
+            <article className="group relative flex h-full flex-col justify-end overflow-hidden rounded-2xl bg-brown p-4 sm:p-5">
               {activity.image && (
                 <Image
                   src={activity.image}
@@ -105,7 +105,7 @@ export function ProgramGrid({
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               )}
-              <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-black/5" />
+              <div className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/40 to-ink/5" />
 
               <div className="relative">
                 {activity.caption && (

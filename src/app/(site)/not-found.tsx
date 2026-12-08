@@ -10,7 +10,7 @@ export default async function NotFound() {
   const logo = await getSiteLogo();
 
   return (
-    <div className="grain relative flex min-h-[70vh] flex-col items-center justify-center overflow-hidden bg-pinkblack px-6 text-center text-white">
+    <div className="grain relative flex min-h-[70vh] flex-col items-center justify-center overflow-hidden bg-brown px-6 text-center text-white">
       <FadeIn y={20} className="flex flex-col items-center">
         <Image
           src={logo.footer}

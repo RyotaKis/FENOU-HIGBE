@@ -34,7 +34,7 @@ export default async function EditionGaleriePage({ params }: PageProps) {
       <div className="mx-auto max-w-6xl px-6 py-20 sm:px-10">
         <Link
           href="/galerie"
-          className="text-xs font-semibold uppercase tracking-caps text-neutral-500 underline underline-offset-4 hover:text-brand-orange"
+          className="text-xs font-semibold uppercase tracking-caps text-stone-500 underline underline-offset-4 hover:text-brand-orange"
         >
           ← Toutes les éditions
         </Link>

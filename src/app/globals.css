@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  /* Palette réduite à 3 couleurs :
-     1. blanc-brun « sale » (fonds clairs)
-     2. dégradé pink-black (sections sombres, pied de page)
-     3. jaune orangé (accent) — en version foncée pour le texte sur fond clair */
+  /* Palette limitée à 3 couleurs :
+     1. crème (fonds clairs, en deux nuances)
+     2. jaune orangé (accent) — en version foncée pour le texte sur fond clair
+     3. marron sombre (sections sombres, pied de page, textes) */
   --background: #f5efe6;
-  --foreground: #1c1714;
+  --foreground: #2a1c14;
 
   --color-brand-yellow: #f2a516;
   --color-brand-orange: #b86e00;
   --color-brand-cream: #e9dcc6;
-  --color-ink: #0d0a0b;
-  --color-brand-pink: #9b2c5f;
+  --color-ink: #24160f;
+  --color-brand-brown: #3d2618;
 
   /* Réservé aux pastilles « édition passée » du Tour */
   --color-brand-green: #22a05a;
 
-  --shadow-warm: 0 20px 45px -20px rgb(28 23 20 / 0.35);
-  --shadow-warm-sm: 0 8px 20px -10px rgb(28 23 20 / 0.3);
+  --shadow-warm: 0 20px 45px -20px rgb(36 22 15 / 0.35);
+  --shadow-warm-sm: 0 8px 20px -10px rgb(36 22 15 / 0.3);
 }
 
 @theme inline {
@@ -28,7 +28,7 @@
   --color-brand-green: var(--color-brand-green);
   --color-brand-orange: var(--color-brand-orange);
   --color-ink: var(--color-ink);
-  --color-brand-pink: var(--color-brand-pink);
+  --color-brand-brown: var(--color-brand-brown);
   --color-brand-cream: var(--color-brand-cream);
   --font-sans: var(--font-poppins);
   --font-display: var(--font-montserrat);
@@ -55,12 +55,12 @@ p {
   text-wrap: pretty;
 }
 
-/* Dégradé pink-black des sections sombres */
-.bg-pinkblack {
+/* Marron sombre des sections sombres (léger dégradé pour la profondeur) */
+.bg-brown {
   background-color: var(--color-ink);
   background-image:
-    radial-gradient(60rem 30rem at 100% 0%, color-mix(in oklab, var(--color-brand-pink) 38%, transparent), transparent 70%),
-    radial-gradient(50rem 28rem at 0% 100%, color-mix(in oklab, var(--color-brand-pink) 18%, transparent), transparent 70%);
+    radial-gradient(60rem 30rem at 100% 0%, color-mix(in oklab, var(--color-brand-brown) 90%, transparent), transparent 70%),
+    radial-gradient(50rem 28rem at 0% 100%, color-mix(in oklab, var(--color-brand-yellow) 7%, transparent), transparent 70%);
 }
 
 .tabular-nums {

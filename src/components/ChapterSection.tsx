@@ -8,10 +8,10 @@ type ChapterSectionProps = {
 };
 
 const TONE_CLASSES: Record<NonNullable<ChapterSectionProps["tone"]>, string> = {
-  light: "bg-background text-neutral-900",
-  dark: "bg-pinkblack text-white",
-  cream: "bg-brand-cream text-neutral-900",
-  gold: "bg-brand-yellow text-neutral-950",
+  light: "bg-background text-stone-900",
+  dark: "bg-brown text-white",
+  cream: "bg-brand-cream text-stone-900",
+  gold: "bg-brand-yellow text-stone-950",
 };
 
 const TONE_GRADIENTS: Record<NonNullable<ChapterSectionProps["tone"]>, string> = {

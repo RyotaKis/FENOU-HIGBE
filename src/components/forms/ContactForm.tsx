@@ -28,7 +28,7 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <p className="rounded-xl bg-brand-yellow/15 p-6 font-medium text-neutral-900">
+      <p className="rounded-xl bg-brand-yellow/15 p-6 font-medium text-stone-900">
         Message envoyé, merci ! On te répond rapidement.
       </p>
     );
@@ -52,7 +52,7 @@ export function ContactForm() {
           id="nom"
           name="nom"
           required
-          className="mt-1 w-full rounded-md border border-neutral-300 px-3 py-2"
+          className="mt-1 w-full rounded-md border border-stone-300 px-3 py-2"
         />
       </div>
       <div>
@@ -64,7 +64,7 @@ export function ContactForm() {
           name="email"
           type="email"
           required
-          className="mt-1 w-full rounded-md border border-neutral-300 px-3 py-2"
+          className="mt-1 w-full rounded-md border border-stone-300 px-3 py-2"
         />
       </div>
       <div>
@@ -76,7 +76,7 @@ export function ContactForm() {
           name="message"
           rows={5}
           required
-          className="mt-1 w-full rounded-md border border-neutral-300 px-3 py-2"
+          className="mt-1 w-full rounded-md border border-stone-300 px-3 py-2"
         />
       </div>
       <button

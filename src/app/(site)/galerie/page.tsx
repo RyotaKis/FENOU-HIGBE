@@ -74,7 +74,7 @@ export default async function GaleriePage() {
                       ) : (
                         <PlaceholderImage description={edition.ville} aspectRatio="4/3" />
                       )}
-                      <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent p-4">
+                      <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/70 to-transparent p-4">
                         <p className="font-display text-lg font-semibold text-white">
                           {edition.ville}
                         </p>

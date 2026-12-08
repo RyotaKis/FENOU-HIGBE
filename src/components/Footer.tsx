@@ -19,7 +19,7 @@ export async function Footer() {
   const logo = await getSiteLogo();
 
   return (
-    <footer className="grain relative mt-auto overflow-hidden border-t border-white/10 bg-pinkblack px-4 pb-24 pt-12 text-neutral-300 sm:pb-16">
+    <footer className="grain relative mt-auto overflow-hidden border-t border-white/10 bg-brown px-4 pb-24 pt-12 text-stone-300 sm:pb-16">
       <Reveal className="relative mx-auto grid max-w-6xl gap-12 sm:grid-cols-3" y={16}>
         <div>
           <Image
@@ -30,7 +30,7 @@ export async function Footer() {
             sizes="80px"
             className="h-10 w-auto"
           />
-          <p className="mt-4 max-w-sm text-sm text-neutral-400">
+          <p className="mt-4 max-w-sm text-sm text-stone-400">
             Le marché des jeunes entrepreneurs africains.
           </p>
         </div>
@@ -44,7 +44,7 @@ export async function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-neutral-400 transition-colors hover:text-white"
+                  className="text-stone-400 transition-colors hover:text-white"
                 >
                   {link.label}
                 </Link>
@@ -63,7 +63,7 @@ export async function Footer() {
             size="md"
             className="mt-4"
           />
-          <p className="mt-6 text-xs text-neutral-500">
+          <p className="mt-6 text-xs text-stone-500">
             Promotrice : Sonita Tossou
             <br />
             Fenou Foods &amp; Packaging
@@ -73,7 +73,7 @@ export async function Footer() {
           </div>
         </div>
       </Reveal>
-      <p className="relative mx-auto mt-12 max-w-6xl border-t border-white/10 pt-6 text-xs text-neutral-500">
+      <p className="relative mx-auto mt-12 max-w-6xl border-t border-white/10 pt-6 text-xs text-stone-500">
         © {new Date().getFullYear()} Fenou Higbé. Tous droits réservés.
       </p>
     </footer>

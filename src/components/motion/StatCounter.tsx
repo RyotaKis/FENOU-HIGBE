@@ -102,8 +102,8 @@ export function StatCounter({
   const renderedDigits =
     parsed && shouldReduceMotion ? formatNumber(parsed.target, parsed) : display;
 
-  const numberTone = tone === "dark" ? "text-brand-yellow" : "text-neutral-950";
-  const labelTone = tone === "dark" ? "text-white/60" : "text-neutral-500";
+  const numberTone = tone === "dark" ? "text-brand-yellow" : "text-stone-950";
+  const labelTone = tone === "dark" ? "text-white/60" : "text-stone-500";
 
   return (
     <div className={className}>

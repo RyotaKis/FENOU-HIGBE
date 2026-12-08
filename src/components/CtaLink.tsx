@@ -13,9 +13,9 @@ type CtaLinkProps = {
 
 const VARIANT_CLASSES: Record<NonNullable<CtaLinkProps["variant"]>, string> = {
   primary:
-    "bg-brand-yellow text-neutral-950 shadow-warm-sm hover:brightness-105 hover:shadow-warm",
-  "outline-dark": "border border-neutral-950/40 text-neutral-950 hover:bg-neutral-950/5",
-  ghost: "border border-neutral-900/15 text-neutral-900 hover:bg-neutral-900/5",
+    "bg-brand-yellow text-stone-950 shadow-warm-sm hover:brightness-105 hover:shadow-warm",
+  "outline-dark": "border border-stone-950/40 text-stone-950 hover:bg-stone-950/5",
+  ghost: "border border-stone-900/15 text-stone-900 hover:bg-stone-900/5",
   "ghost-dark": "border border-white/30 text-white hover:bg-white/10",
   "solid-dark": "bg-ink text-white hover:brightness-125",
 };

@@ -33,7 +33,7 @@ function VentureCard({ venture, delay }: { venture: Venture; delay: number }) {
         <div className="flex h-full flex-col bg-white shadow-warm-sm transition-shadow duration-300 hover:shadow-warm">
           <div
             className={`flex h-40 items-center justify-center p-6 ${
-              venture.darkImage === "true" ? "bg-pinkblack" : "bg-brand-cream"
+              venture.darkImage === "true" ? "bg-brown" : "bg-brand-cream"
             }`}
           >
             <Image
@@ -49,12 +49,12 @@ function VentureCard({ venture, delay }: { venture: Venture; delay: number }) {
             <h3 className="font-display text-xl font-semibold">
               {venture.name}
               {venture.year && (
-                <span className="ml-2 font-sans text-sm font-normal text-neutral-400">
+                <span className="ml-2 font-sans text-sm font-normal text-stone-400">
                   {venture.year}
                 </span>
               )}
             </h3>
-            <p className="mt-2 flex-1 text-sm text-neutral-600">{venture.description}</p>
+            <p className="mt-2 flex-1 text-sm text-stone-600">{venture.description}</p>
             {socials && <SocialLinks links={socials} className="mt-4" />}
             {venture.applyHref && (
               <a
@@ -85,12 +85,12 @@ function AutreCard({ venture, delay }: { venture: Venture; delay: number }) {
           <h3 className="mt-4 font-display text-xl font-semibold">
             {venture.name}
             {venture.year && (
-              <span className="ml-2 font-sans text-sm font-normal text-neutral-400">
+              <span className="ml-2 font-sans text-sm font-normal text-stone-400">
                 {venture.year}
               </span>
             )}
           </h3>
-          <p className="mt-2 text-sm text-neutral-600">{venture.description}</p>
+          <p className="mt-2 text-sm text-stone-600">{venture.description}</p>
         </div>
       </TiltCard>
     </Reveal>
@@ -122,7 +122,7 @@ export default async function InitiativesPage() {
 
       {marques.length > 0 && (
         <section className="mt-16">
-          <h2 className="font-display text-sm font-semibold uppercase tracking-caps text-neutral-400">
+          <h2 className="font-display text-sm font-semibold uppercase tracking-caps text-stone-400">
             Nos marques
           </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
@@ -135,7 +135,7 @@ export default async function InitiativesPage() {
 
       {concours.length > 0 && (
         <section className="mt-16">
-          <h2 className="font-display text-sm font-semibold uppercase tracking-caps text-neutral-400">
+          <h2 className="font-display text-sm font-semibold uppercase tracking-caps text-stone-400">
             Concours &amp; temps forts
           </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
@@ -148,7 +148,7 @@ export default async function InitiativesPage() {
 
       {autres.length > 0 && (
         <section className="mt-16">
-          <h2 className="font-display text-sm font-semibold uppercase tracking-caps text-neutral-400">
+          <h2 className="font-display text-sm font-semibold uppercase tracking-caps text-stone-400">
             Autres initiatives
           </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">

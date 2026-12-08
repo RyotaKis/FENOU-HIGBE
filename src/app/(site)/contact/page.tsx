@@ -87,7 +87,7 @@ export default async function ContactPage() {
                   <cta.icon />
                 </div>
                 <h3 className="mt-4 font-display text-lg font-semibold">{cta.title}</h3>
-                <p className="mt-2 flex-1 text-sm text-neutral-600">{cta.description}</p>
+                <p className="mt-2 flex-1 text-sm text-stone-600">{cta.description}</p>
                 <span className="mt-4 inline-flex w-fit items-center gap-2 text-xs font-semibold uppercase tracking-caps text-brand-orange">
                   Discuter sur WhatsApp →
                 </span>
@@ -106,14 +106,14 @@ export default async function ContactPage() {
             <a
               key={numero}
               href={`tel:${numero.replace(/[^\d+]/g, "")}`}
-              className="flex items-center gap-2 text-neutral-700 transition-colors hover:text-brand-orange"
+              className="flex items-center gap-2 text-stone-700 transition-colors hover:text-brand-orange"
             >
               <FaPhone className="text-brand-orange" /> {numero}
             </a>
           ))}
           <a
             href={`mailto:${email}`}
-            className="flex items-center gap-2 text-neutral-700 transition-colors hover:text-brand-orange"
+            className="flex items-center gap-2 text-stone-700 transition-colors hover:text-brand-orange"
           >
             <FaEnvelope className="text-brand-orange" /> {email}
           </a>

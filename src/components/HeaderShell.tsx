@@ -62,7 +62,7 @@ export function HeaderShell({ logo, links, mobileNav, countdown }: HeaderShellPr
         hidden ? "-translate-y-[110%]" : "translate-y-0"
       }`}
     >
-      <div className="rounded-2xl border border-white/50 bg-background/55 shadow-warm-sm backdrop-blur-xl backdrop-saturate-150 md:rounded-none md:border-x-0 md:border-t-0 md:border-b-black/5 md:bg-background/85 md:shadow-none">
+      <div className="rounded-2xl border border-white/50 bg-background/55 shadow-warm-sm backdrop-blur-xl backdrop-saturate-150 md:rounded-none md:border-x-0 md:border-t-0 md:border-b-ink/5 md:bg-background/85 md:shadow-none">
         <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-3 sm:px-4">
           {logo}
           <div

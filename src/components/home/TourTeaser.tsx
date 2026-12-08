@@ -34,14 +34,14 @@ export function TourTeaser({ editions }: { editions: Edition[] }) {
                 key={edition.id}
                 className={`relative flex w-44 shrink-0 snap-start flex-col rounded-2xl border p-4 sm:w-52 ${
                   current
-                    ? "border-brand-yellow bg-brand-yellow text-neutral-950"
+                    ? "border-brand-yellow bg-brand-yellow text-stone-950"
                     : over
-                      ? "border-black/5 bg-white/50 text-neutral-500"
-                      : "border-black/5 bg-white shadow-warm-sm"
+                      ? "border-ink/5 bg-white/50 text-stone-500"
+                      : "border-ink/5 bg-white shadow-warm-sm"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-display text-xs font-bold tabular-nums text-neutral-400">
+                  <span className="font-display text-xs font-bold tabular-nums text-stone-400">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-caps">
@@ -51,7 +51,7 @@ export function TourTeaser({ editions }: { editions: Edition[] }) {
                         over
                           ? "bg-brand-green"
                           : current
-                            ? "animate-pulse bg-neutral-950"
+                            ? "animate-pulse bg-stone-950"
                             : "bg-brand-yellow"
                       }`}
                     />
@@ -60,7 +60,7 @@ export function TourTeaser({ editions }: { editions: Edition[] }) {
                 </div>
                 <p
                   className={`mt-3 font-display text-base font-bold leading-tight ${
-                    over ? "text-neutral-600" : "text-neutral-950"
+                    over ? "text-stone-600" : "text-stone-950"
                   }`}
                 >
                   {edition.ville}
@@ -78,20 +78,20 @@ export function TourTeaser({ editions }: { editions: Edition[] }) {
           })}
         </ol>
       ) : (
-        <p className="text-sm text-neutral-500">
+        <p className="text-sm text-stone-500">
           Le calendrier du prochain Tour arrive bientôt — suivez-nous sur les réseaux pour ne rien manquer.
         </p>
       )}
       <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
         <Link
           href="/tour-2026"
-          className="text-xs font-semibold uppercase tracking-caps text-neutral-900 underline underline-offset-4 hover:text-brand-orange"
+          className="text-xs font-semibold uppercase tracking-caps text-stone-900 underline underline-offset-4 hover:text-brand-orange"
         >
           Voir toutes les étapes →
         </Link>
         <Link
           href="/a-venir"
-          className="text-xs font-semibold uppercase tracking-caps text-neutral-900 underline underline-offset-4 hover:text-brand-orange"
+          className="text-xs font-semibold uppercase tracking-caps text-stone-900 underline underline-offset-4 hover:text-brand-orange"
         >
           Le calendrier 2027 →
         </Link>

@@ -21,7 +21,7 @@ export function SectionHeading({
   as: Heading = "h2",
 }: SectionHeadingProps) {
   const alignClass = align === "center" ? "mx-auto text-center" : "text-left";
-  const introTone = tone === "dark" ? "text-white/80" : "text-neutral-600";
+  const introTone = tone === "dark" ? "text-white/80" : "text-stone-600";
   const eyebrowTone = tone === "dark" ? "text-brand-yellow" : "text-brand-orange";
 
   return (

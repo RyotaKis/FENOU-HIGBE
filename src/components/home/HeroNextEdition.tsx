@@ -41,14 +41,14 @@ export function HeroNextEdition({ edition }: { edition: Edition }) {
       </div>
 
       <dl className="mt-4 flex flex-wrap gap-2 text-xs sm:mt-5 sm:gap-3 sm:text-sm">
-        <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-black/35 px-3 py-1.5 backdrop-blur-sm sm:py-2">
+        <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-ink/35 px-3 py-1.5 backdrop-blur-sm sm:py-2">
           <FaMapMarkerAlt aria-hidden="true" className="shrink-0 text-brand-yellow" />
           <div>
             <dt className="sr-only">Lieu</dt>
             <dd className="font-semibold">{edition.ville}</dd>
           </div>
         </div>
-        <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-black/35 px-3 py-1.5 backdrop-blur-sm sm:py-2">
+        <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-ink/35 px-3 py-1.5 backdrop-blur-sm sm:py-2">
           <FaCalendarAlt aria-hidden="true" className="shrink-0 text-brand-yellow" />
           <div>
             <dt className="sr-only">Dates</dt>

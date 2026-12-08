@@ -44,7 +44,7 @@ export function SocialLinks({
   const style =
     variant === "dark"
       ? "border-white/20 text-white/70 hover:border-brand-yellow hover:text-brand-yellow"
-      : "border-neutral-200 text-neutral-500 hover:border-brand-orange hover:text-brand-orange";
+      : "border-stone-200 text-stone-500 hover:border-brand-orange hover:text-brand-orange";
 
   return (
     <ul className={`flex gap-3 ${className ?? ""}`}>

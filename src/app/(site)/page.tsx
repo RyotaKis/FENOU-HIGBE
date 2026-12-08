@@ -190,7 +190,7 @@ export default async function AccueilPage() {
               key={stat.id}
               value={stat.valeur}
               label={stat.label}
-              className="rounded-2xl border border-black/5 bg-white/70 px-4 py-5 text-center sm:px-5 sm:py-7"
+              className="rounded-2xl border border-ink/5 bg-white/70 px-4 py-5 text-center sm:px-5 sm:py-7"
             />
           ))}
         </div>
@@ -235,7 +235,7 @@ export default async function AccueilPage() {
               )}
             />
             <Reveal className="mt-6 max-w-xl" delay={0.1}>
-              <p className="text-lg text-neutral-600">
+              <p className="text-lg text-stone-600">
                 {pick(
                   pourquoiProjet,
                   "body",
@@ -292,7 +292,7 @@ export default async function AccueilPage() {
               )}
             />
             <Reveal className="mt-6 max-w-xl" delay={0.1}>
-              <p className="text-lg text-neutral-600">
+              <p className="text-lg text-stone-600">
                 {pick(
                   choixFort,
                   "body",
@@ -350,7 +350,7 @@ export default async function AccueilPage() {
           />
           <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
             {impactItems.map((item, index) => (
-              <li key={`${item.text}-${index}`} className="flex gap-3 text-neutral-700">
+              <li key={`${item.text}-${index}`} className="flex gap-3 text-stone-700">
                 <span aria-hidden="true" className="mt-0.5 font-bold text-brand-orange">✓</span>
                 <span>{item.text}</span>
               </li>
@@ -475,7 +475,7 @@ export default async function AccueilPage() {
 
     cta_finale: (
       <ChapterSection tone="gold" className="text-center">
-        <p className="text-xs font-semibold uppercase tracking-caps text-neutral-950/60">
+        <p className="text-xs font-semibold uppercase tracking-caps text-stone-950/60">
           {pick(ctaFinale, "eyebrow", "Rejoignez le mouvement")}
         </p>
         <Reveal delay={0.1}>

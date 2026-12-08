@@ -50,12 +50,12 @@ export function NewsletterForm() {
           type="email"
           required
           placeholder="ton@email.com"
-          className="w-full rounded-md border border-neutral-700 bg-neutral-900 px-3 py-2 text-white placeholder:text-neutral-500"
+          className="w-full rounded-md border border-stone-700 bg-stone-900 px-3 py-2 text-white placeholder:text-stone-500"
         />
         <button
           type="submit"
           disabled={status === "loading"}
-          className="shrink-0 rounded-md bg-brand-yellow px-3 py-2 font-semibold text-neutral-950 disabled:opacity-60"
+          className="shrink-0 rounded-md bg-brand-yellow px-3 py-2 font-semibold text-stone-950 disabled:opacity-60"
         >
           OK
         </button>
