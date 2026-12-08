@@ -14,6 +14,7 @@ export const revalidate = 300;
 import { getPageContent, getHomeLayout, pick, pickList } from "@/lib/pageContent";
 import type { ChapterKey } from "@/lib/homeLayout";
 import { ChapterSection } from "@/components/ChapterSection";
+import { MediaText } from "@/components/MediaText";
 import { SectionHeading } from "@/components/SectionHeading";
 import { CtaLink } from "@/components/CtaLink";
 import { Reveal } from "@/components/motion/Reveal";
@@ -199,27 +200,11 @@ export default async function AccueilPage() {
 
     pourquoi_projet: (
       <ChapterSection tone="light">
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
-          <Reveal className="order-last lg:order-first">
-            {pourquoiProjet?.image ? (
-              <Image
-                src={pourquoiProjet.image}
-                alt=""
-                width={640}
-                height={800}
-                sizes="(min-width: 1024px) 520px, 100vw"
-                className="aspect-4/3 h-auto w-full rounded-2xl object-cover shadow-warm lg:aspect-4/5"
-              />
-            ) : (
-              <Image
-                src={standsImage}
-                alt="Stands d'exposants au marché Fenou Higbé, en journée"
-                placeholder="blur"
-                sizes="(min-width: 1024px) 520px, 100vw"
-                className="aspect-4/3 h-auto w-full rounded-2xl object-cover shadow-warm lg:aspect-4/5"
-              />
-            )}
-          </Reveal>
+        <MediaText
+          image={pourquoiProjet?.image || standsImage}
+          alt={pourquoiProjet?.image ? "" : "Stands d'exposants au marché Fenou Higbé, en journée"}
+          imageSide="left"
+        >
           <div>
             <SectionHeading
               eyebrow={pick(pourquoiProjet, "eyebrow", "Pourquoi ce projet ? Pourquoi Fenou HIGBE ?")}
@@ -233,9 +218,10 @@ export default async function AccueilPage() {
                 "intro",
                 "Chaque jour au Bénin, des jeunes et des femmes talentueux se battent pour faire connaître leurs produits, vendre, vivre de leur passion. Mais beaucoup manquent de vitrine, de réseau, de soutien.",
               )}
+              tone="overlay"
             />
             <Reveal className="mt-6 max-w-xl" delay={0.1}>
-              <p className="text-lg text-stone-600">
+              <p className="text-lg text-white/85 lg:text-stone-600">
                 {pick(
                   pourquoiProjet,
                   "body",
@@ -244,7 +230,7 @@ export default async function AccueilPage() {
               </p>
             </Reveal>
           </div>
-        </div>
+        </MediaText>
       </ChapterSection>
     ),
 
@@ -276,7 +262,11 @@ export default async function AccueilPage() {
 
     choix_fort: (
       <ChapterSection tone="light">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+        <MediaText
+          image={choixFort?.image || marcheImage}
+          alt={choixFort?.image ? "" : "Visiteurs entre les stands du marché Fenou Higbé"}
+          imageSide="right"
+        >
           <div>
             <SectionHeading
               eyebrow={pick(choixFort, "eyebrow", "Un choix fort")}
@@ -290,9 +280,10 @@ export default async function AccueilPage() {
                 "intro",
                 "Beaucoup de jeunes n'ont pas encore les moyens d'investir de grosses sommes dans de très grandes expositions, mais ils ont des produits de qualité, des idées innovantes et une envie immense de réussir.",
               )}
+              tone="overlay"
             />
             <Reveal className="mt-6 max-w-xl" delay={0.1}>
-              <p className="text-lg text-stone-600">
+              <p className="text-lg text-white/85 lg:text-stone-600">
                 {pick(
                   choixFort,
                   "body",
@@ -301,27 +292,7 @@ export default async function AccueilPage() {
               </p>
             </Reveal>
           </div>
-          <Reveal delay={0.1}>
-            {choixFort?.image ? (
-              <Image
-                src={choixFort.image}
-                alt=""
-                width={640}
-                height={800}
-                sizes="(min-width: 1024px) 520px, 100vw"
-                className="aspect-4/3 h-auto w-full rounded-2xl object-cover shadow-warm lg:aspect-4/5"
-              />
-            ) : (
-              <Image
-                src={marcheImage}
-                alt="Visiteurs entre les stands du marché Fenou Higbé"
-                placeholder="blur"
-                sizes="(min-width: 1024px) 520px, 100vw"
-                className="aspect-4/3 h-auto w-full rounded-2xl object-cover shadow-warm lg:aspect-4/5"
-              />
-            )}
-          </Reveal>
-        </div>
+        </MediaText>
       </ChapterSection>
     ),
 
